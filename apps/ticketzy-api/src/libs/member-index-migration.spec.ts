@@ -24,7 +24,7 @@ const fakeCollection = (existing: IndexInfo[], failOn?: string) => {
 	return { collection, calls };
 };
 
-describe('member index migration (DECISIONS #123)', () => {
+describe('member index migration', () => {
 	it('plans the creation of both new indexes first and the drop of both old ones after', () => {
 		const steps = planMemberIndexMigration([ID, OLD_EMAIL, OLD_PHONE, NICK]);
 		expect(steps.map((step) => `${step.action} ${step.name}`)).toEqual([

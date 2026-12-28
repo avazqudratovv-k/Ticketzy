@@ -1,5 +1,5 @@
 /**
- * How the demo seed knows what it created (DECISIONS #108). Three kinds of root documents are written to the
+ * How the demo seed knows what it created. Three kinds of root documents are written to the
  * `demo_seed_records` collection BEFORE they are created: members, venues and events. Everything else (ticket types, seats,
  * orders, tickets, payments, refunds, payouts, social records, chats, notifications, audit entries) hangs off those roots,
  * so reset derives it from them.
@@ -88,7 +88,7 @@ export interface DemoScope {
 
 /**
  * Works out what a reset may remove. Owned = in the manifest (members also need the demo email domain). Then the
- * dependencies of other people are taken out (DECISIONS #108, #132): an owned event that an account outside the seed bought
+ * dependencies of other people are taken out: an owned event that an account outside the seed bought
  * tickets for, commented on, liked, viewed or got a notification about stays with its organizer and venue; so does an
  * organizer others liked, viewed or wrote to, and a venue another organizer's event uses. Nothing is deleted under a record
  * that someone else still points at, whatever the flags of the scripts say.
@@ -190,7 +190,7 @@ export const removeDemoData = async (
 };
 
 /**
- * A reset never counts down on accounts that stay (#108), so an organizer kept because other accounts use it still carries
+ * A reset never counts down on accounts that stay, so an organizer kept because other accounts use it still carries
  * `memberEvents` and `completedEvents` of events that were removed. This sets both from the events that really exist, the way
  * the consistency check reads them (not CANCELLED, and ENDED), so the commission tier and the rank of the next seed start right.
  */

@@ -62,7 +62,7 @@ export class ViewService {
         			},
       			},
       			{ $unwind: '$visitedEvent' },
-      			// only public events (APPROVED and not ended, #121)
+      			// only public events (APPROVED and not ended)
       			{ $match: publicEventFilterAt('visitedEvent') },
       			lookupVisit,
       			{ $unwind: '$visitedEvent.memberData' },

@@ -69,7 +69,7 @@ beforeAll(() => {
 	process.env.QR_SECRET = 'test-qr-secret';
 });
 
-describe('a buyer needs a verified email address (DECISIONS #135)', () => {
+describe('a buyer needs a verified email address', () => {
 	const NOT_VERIFIED = { code: 'EMAIL_NOT_VERIFIED', message: Message.EMAIL_NOT_VERIFIED };
 
 	it('holdSeats is refused with EMAIL_NOT_VERIFIED and nothing is held', async () => {

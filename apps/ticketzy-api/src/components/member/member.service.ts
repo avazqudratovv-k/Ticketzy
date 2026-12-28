@@ -66,7 +66,7 @@ export class MemberService {
 			});
 			if (previous) await this.markEmailReused(previous._id, result._id);
 			result.accessToken = await this.authService.createToken(result);
-			// the verification link goes out in the background and never fails the sign-up (#135)
+			// the verification link goes out in the background and never fails the sign-up
 			this.emailAuthService.sendVerificationInBackground(result);
 			return result;
 		} catch (err) {
@@ -76,7 +76,7 @@ export class MemberService {
 		}
 	}
 
-	/** see `findReusableEmailHolder` (DECISIONS #123): a live holder or a recently deleted one refuses the address */
+	/** see `findReusableEmailHolder`: a live holder or a recently deleted one refuses the address */
 	private async checkEmailAvailable(memberEmail: string): Promise<{ _id: ObjectId } | null> {
 		return await findReusableEmailHolder(this.memberModel, memberEmail);
 	}
@@ -94,7 +94,7 @@ export class MemberService {
 
 	public async login(input: LoginInput): Promise<Member> {
 		const { memberEmail, memberPassword } = input;
-		// a deleted account never matches: its email may belong to a new account, and a token or password of the old one is dead (#123)
+		// a deleted account never matches: its email may belong to a new account, and a token or password of the old one is dead
 		const response: Member = await this.memberModel
 			.findOne({ memberEmail: memberEmail, memberStatus: { $ne: MemberStatus.DELETE } })
 			.select('+memberPassword')
@@ -120,7 +120,7 @@ export class MemberService {
 		delete input.memberStatus;
 		if (input.memberPassword) input.memberPassword = await this.authService.hashPassword(input.memberPassword);
 
-		// a password change ends the other sessions: tokenVersion goes up, and the token returned below carries the new one (#135)
+		// a password change ends the other sessions: tokenVersion goes up, and the token returned below carries the new one
 		const update: Record<string, any> = input.memberPassword ? { $set: input, $inc: { tokenVersion: 1 } } : input;
 		const result: Member = await this.memberModel
 			.findOneAndUpdate(
@@ -164,7 +164,7 @@ export class MemberService {
 		return targetMember;
 	}
 
-	/** the caller's own status and approval flag, one indexed read by token id; REJECTED and SUSPENDED callers get it too (#120) */
+	/** the caller's own status and approval flag, one indexed read by token id; REJECTED and SUSPENDED callers get it too */
 	public async getMyAccountState(memberId: ObjectId): Promise<MyAccountState> {
 		const member = await this.memberModel.findById(memberId).select('memberStatus approvalCelebrationPending').lean().exec();
 		if (!member) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
@@ -288,13 +288,13 @@ export class MemberService {
 		const isSelf = String(input._id) === String(adminId);
 		// an admin cannot lock themselves out or promote / demote themselves
 		if (changesAccess && isSelf) throw new BadRequestException(Message.CANNOT_CHANGE_OWN_ACCESS);
-		// accounts are deleted by their owner only (#123)
+		// accounts are deleted by their owner only
 		if (input.memberStatus === MemberStatus.DELETE) throw new BadRequestException(Message.CANNOT_SET_DELETED_STATUS);
 		if (changesAccess || input.memberPassword) {
 			const target = await this.memberModel.findOne({ _id: input._id }).select('memberType memberStatus').lean().exec();
 			// a deleted account cannot be brought back or re-roled: its email may already belong to a new account
 			if (changesAccess && target?.memberStatus === MemberStatus.DELETE) throw new BadRequestException(Message.ACCOUNT_IS_DELETED);
-			// no admin takes over another admin's account by setting a password; the attempt is audited (DECISIONS #93)
+			// no admin takes over another admin's account by setting a password; the attempt is audited
 			if (input.memberPassword && !isSelf && target?.memberType === MemberType.ADMIN) {
 				await this.auditLogService.record({
 					actorId: adminId,
@@ -314,7 +314,7 @@ export class MemberService {
 		}
 		const changedFields = this.changedFields(input);
 		if (input.memberPassword) input.memberPassword = await this.authService.hashPassword(input.memberPassword);
-		// a password set by an admin ends the member's sessions too (#135)
+		// a password set by an admin ends the member's sessions too
 		const update: Record<string, any> = input.memberPassword ? { $set: { ...input }, $inc: { tokenVersion: 1 } } : input;
 		const result: Member = await this.memberModel.findOneAndUpdate({ _id: input._id }, update, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);

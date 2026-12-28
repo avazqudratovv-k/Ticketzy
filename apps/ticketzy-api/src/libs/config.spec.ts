@@ -39,7 +39,7 @@ describe('image magic bytes', () => {
 	});
 });
 
-describe('saveVerifiedImages is all or nothing (#117)', () => {
+describe('saveVerifiedImages is all or nothing', () => {
 	const target = 'spec-upload-batch';
 	const files = (...contents: Buffer[]) => contents.map((content) => Promise.resolve({ createReadStream: () => Readable.from([content]) }));
 	const listing = () => (existsSync(`uploads/${target}`) ? readdirSync(`uploads/${target}`) : []);
@@ -74,7 +74,7 @@ describe('saveVerifiedImages is all or nothing (#117)', () => {
 	});
 });
 
-describe('normalizeTicketCode (#116)', () => {
+describe('normalizeTicketCode', () => {
 	it('removes spaces and dashes, upper-cases, and needs exactly 20 hex characters', () => {
 		expect(normalizeTicketCode('abcd-ef01 2345-6789 abcd')).toBe('ABCDEF0123456789ABCD');
 		expect(normalizeTicketCode(' ABCDEF0123456789ABCD ')).toBe('ABCDEF0123456789ABCD');

@@ -214,7 +214,7 @@ describe('TicketService check-in', () => {
 		});
 	});
 
-	describe('by ticket code (#116)', () => {
+	describe('by ticket code', () => {
 		const byCode = (code = 'CODE1', member: any = ORG, type = MemberType.ORGANIZER, eventId: any = EVENT) =>
 			service.checkInTicketByCode(member, type, eventId, code);
 		const previewByCode = (code = 'CODE1', member: any = ORG, type = MemberType.ORGANIZER, eventId: any = EVENT) =>

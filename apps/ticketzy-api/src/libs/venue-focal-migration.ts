@@ -1,5 +1,5 @@
 /**
- * Optional one-off (DECISIONS #127): writes the default stage into stored venue layouts that have no focal area. Nothing
+ * Optional one-off: writes the default stage into stored venue layouts that have no focal area. Nothing
  * needs it (a layout without one already reads as the default stage); it only makes the stored data match what is returned.
  * Touches only `venueLayout.focalArea` of venues that have a layout and no focal area, so it can be run again.
  */

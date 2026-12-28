@@ -2,7 +2,7 @@
  * npm run migrate:stadium-surround            (dry run: prints what would move, changes nothing)
  * npm run migrate:stadium-surround -- --apply (moves the sections of PITCH venues that are too close to the pitch)
  *
- * One-off (DECISIONS #138): the plate of every section of a PITCH venue must be 16 units from the pitch. Only x / y of those
+ * One-off: the plate of every section of a PITCH venue must be 16 units from the pitch. Only x / y of those
  * sections change. With --apply it needs STADIUM_SURROUND_MIGRATION_CONFIRM set to the NAME of the Mongo variable it will use
  * (MONGO_DEV or MONGO_PROD). Prints venue names, section keys, coordinates and the variable and database names, never a URI.
  * Never run it against a real database without the owner.

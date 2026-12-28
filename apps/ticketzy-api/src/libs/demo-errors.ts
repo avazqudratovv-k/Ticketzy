@@ -1,5 +1,5 @@
 /**
- * Failures of the demo seed name the scenario that failed (DECISIONS #109): "event 46/56 harbor-04-derby4 > refunds >
+ * Failures of the demo seed name the scenario that failed: "event 46/56 harbor-04-derby4 > refunds >
  * refund 2/3 (buyer): The refund deadline of this order has passed!". Only names, indexes and the safe service message
  * are printed; database addresses and anything that looks like a secret are scrubbed.
  */

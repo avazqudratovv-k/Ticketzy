@@ -1,5 +1,5 @@
 /**
- * The shape of the demo data, as plain values (DECISIONS #108). `buildDemoPlan(now)` turns the table below into dated events:
+ * The shape of the demo data, as plain values. `buildDemoPlan(now)` turns the table below into dated events:
  * every date is `now` plus or minus a number of days, so the data never looks stale (run the seed again to refresh it).
  * Nothing here touches a database or a service; the seeder walks the plan and uses the real services for each step.
  */
@@ -94,7 +94,7 @@ export interface PlanEvent {
 	desc: string;
 	translations: { locale: DemoLocale; title: string; description: string }[];
 	images: string[];
-	/** refundable until N days before, or not refundable (DECISIONS #129); the seed sends it with the event and acknowledges it when buying */
+	/** refundable until N days before, or not refundable; the seed sends it with the event and acknowledges it when buying */
 	refundPolicy: RefundPolicy;
 	ticketTypes: PlanTicketType[];
 	/** orders range, or the share of the whole stock to sell (1 is sold out) */
@@ -308,7 +308,7 @@ const buildTicketTypes = (row: Row, base: DemoBase, seating: SeatingType): PlanT
 };
 
 /**
- * The refund policy mix (DECISIONS #129): comedy nights are non-refundable, every fourth concert is non-refundable, the other
+ * The refund policy mix: comedy nights are non-refundable, every fourth concert is non-refundable, the other
  * concerts are refundable until 1, 3 or 7 days before, fairs and talks until 7 days, football until the day before (the old rule).
  * A row may set its own.
  */

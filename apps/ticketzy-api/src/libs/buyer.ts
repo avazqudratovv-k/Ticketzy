@@ -9,7 +9,7 @@ export const assertBuyerAccount = (memberType: MemberType | string | undefined |
 };
 
 /**
- * Buying needs a verified email address (DECISIONS #135): unverified members may log in and browse, but holdSeats,
+ * Buying needs a verified email address: unverified members may log in and browse, but holdSeats,
  * createCheckout and payOrder are refused with the code EMAIL_NOT_VERIFIED. Checked after assertBuyerAccount.
  */
 export const assertVerifiedEmail = (member: { emailVerifiedAt?: Date | null } | undefined | null): void => {

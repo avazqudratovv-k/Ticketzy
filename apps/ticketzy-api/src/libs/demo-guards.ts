@@ -1,5 +1,5 @@
 /**
- * The safety rules of `seed:demo`, `reset:demo` and `check:demo` (DECISIONS #108). Pure on purpose: nothing here connects to
+ * The safety rules of `seed:demo`, `reset:demo` and `check:demo`. Pure on purpose: nothing here connects to
  * anything, so every rule is unit tested. Messages name variables and rules, never a value.
  */
 import { getMongoUriKey } from './env.validation';

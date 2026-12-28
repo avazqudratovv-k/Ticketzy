@@ -690,7 +690,7 @@ describe('AiAssistantService', () => {
 	});
 });
 
-describe('AI model chain and quota cooldown (#115)', () => {
+describe('AI model chain and quota cooldown', () => {
 	beforeEach(() => {
 		process.env.AI_PROVIDER = 'gemini';
 		process.env.GEMINI_API_KEY = 'g-test-key';
@@ -872,7 +872,7 @@ describe('AI model chain and quota cooldown (#115)', () => {
 	});
 });
 
-describe('AI total wait and attempt log (#114)', () => {
+describe('AI total wait and attempt log', () => {
 	beforeEach(() => {
 		process.env.AI_PROVIDER = 'gemini';
 		process.env.GEMINI_API_KEY = 'g-test-key';
@@ -971,7 +971,7 @@ describe('AI total wait and attempt log (#114)', () => {
 	});
 });
 
-describe('the assistant answers "what is the most expensive ticket I have" (#114)', () => {
+describe('the assistant answers "what is the most expensive ticket I have"', () => {
 	const ME = 'a'.repeat(24);
 	const ticket = (code: string, status: string, price: number, title: string, createdAt: number) => ({
 		ticketCode: code,

@@ -1,7 +1,7 @@
 import { EMAIL_TOKEN_TTL_MS, buildEmailLink, generateEmailToken, hashEmailToken, isMailableAddress, looksLikeEmailToken } from './email-token';
 import { EmailTokenPurpose } from './enums/email-token.enum';
 
-describe('one-time email tokens (DECISIONS #135)', () => {
+describe('one-time email tokens', () => {
 	it('makes 32 random bytes (43 base64url characters) and stores only the SHA-256 hash', () => {
 		const { token, tokenHash } = generateEmailToken();
 		expect(token).toHaveLength(43);

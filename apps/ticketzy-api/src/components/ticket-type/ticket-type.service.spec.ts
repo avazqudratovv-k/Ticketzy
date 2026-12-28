@@ -202,7 +202,7 @@ describe('TicketTypeService quantity of RESERVED events', () => {
 		});
 	});
 
-	describe('one currency per event (KRW, DECISIONS #95)', () => {
+	describe('one currency per event (KRW)', () => {
 		it.each(['USD', 'EUR', 'UZS'])('refuses to create a ticket type priced in %s', async (currency) => {
 			await expect(
 				service.createTicketType('m1' as any, 'ORGANIZER' as any, input({ tierKey: 'vip', ticketCurrency: currency })),

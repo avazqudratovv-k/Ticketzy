@@ -23,7 +23,7 @@ const messageOf = (run: () => unknown): string => {
 	return '';
 };
 
-describe('mail configuration (DECISIONS #135)', () => {
+describe('mail configuration', () => {
 	it('reads the three names and strips a trailing slash from SITE_URL', () => {
 		expect(getMailConfig({ ...production, SITE_URL: 'https://shop.vercel.app/' })).toEqual({
 			apiKey: 're_SecretKeyValue123',

@@ -1,6 +1,6 @@
 /**
  * npm run check:demo
- * Read only. Compares the counters of the demo data with the records they count (DECISIONS #108) and lists records that look
+ * Read only. Compares the counters of the demo data with the records they count and lists records that look
  * like leftover test data (never touched). Exit code 1 when an invariant fails; a missing "coverage" item is only a warning,
  * because real use changes it. Needs no confirmation because it writes nothing.
  */

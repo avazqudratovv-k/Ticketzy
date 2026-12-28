@@ -18,7 +18,7 @@ const build = () => {
 	return { service, resolver: new EmailAuthResolver(service as any) };
 };
 
-describe('EmailAuthResolver (DECISIONS #135)', () => {
+describe('EmailAuthResolver', () => {
 	it('the logged-in operations use the auth guard, the link operations are public', () => {
 		for (const name of ['resendVerificationEmail', 'requestEmailChange']) {
 			expect(Reflect.getMetadata(GUARDS_METADATA, (EmailAuthResolver.prototype as any)[name])).toContain(AuthGuard);

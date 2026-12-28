@@ -4,7 +4,7 @@ import { FocalArea, FocalAreaInput, getFocalAreaError } from './focal-area';
 
 export const MAX_SEAT_GRID = 100;
 
-/** where a section sits for the 3D "view from seat": 0 floor, 1 lower tier, 2 upper tier (DECISIONS #128) */
+/** where a section sits for the 3D "view from seat": 0 floor, 1 lower tier, 2 upper tier */
 export const SectionLevel = { FLOOR: 0, LOWER_TIER: 1, UPPER_TIER: 2 } as const;
 export const DEFAULT_SECTION_LEVEL = SectionLevel.FLOOR;
 export const isSectionLevel = (value: unknown): boolean => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 2;

@@ -1,6 +1,6 @@
 import { registerEnumType } from '@nestjs/graphql';
 
-/** why an organizer cannot delete the account yet (DECISIONS #123) */
+/** why an organizer cannot delete the account yet */
 export enum DeletionBlockReason {
 	EVENTS_IN_REVIEW = 'EVENTS_IN_REVIEW',
 	EVENTS_NOT_ENDED = 'EVENTS_NOT_ENDED',

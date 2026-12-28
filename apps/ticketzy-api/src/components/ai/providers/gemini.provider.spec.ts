@@ -19,7 +19,7 @@ describe('GeminiProvider', () => {
 		expect(sent.config.abortSignal).toBeInstanceOf(AbortSignal);
 	});
 
-	it('uses the attempt\'s own timeout when the client sets one, otherwise the configured one (#114)', async () => {
+	it('uses the attempt\'s own timeout when the client sets one, otherwise the configured one', async () => {
 		const generateContent = jest.fn().mockResolvedValue(reply([{ text: 'x' }]));
 		const timeout = jest.spyOn(AbortSignal, 'timeout');
 		try {

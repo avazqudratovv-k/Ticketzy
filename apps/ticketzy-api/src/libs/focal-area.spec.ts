@@ -4,7 +4,7 @@ import { DEFAULT_STAGE, FIXED_PITCH, LAYOUT_CANVAS, PITCH_RATIO, buildFocalArea,
 
 const stage = (over: any = {}) => ({ type: FocalAreaType.STAGE, x: 300, y: 10, width: 400, height: 40, ...over });
 
-describe('focal area (DECISIONS #127)', () => {
+describe('focal area', () => {
 	it('the fixed pitch is exactly 105:68 and lies inside the canvas', () => {
 		expect(FIXED_PITCH.width * PITCH_RATIO.length).toBe(FIXED_PITCH.height * PITCH_RATIO.width);
 		expect(FIXED_PITCH.x).toBeGreaterThanOrEqual(0);

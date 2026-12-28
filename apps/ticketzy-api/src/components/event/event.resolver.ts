@@ -38,7 +38,7 @@ export class EventResolver {
 		return String(authMember._id) === String(event.organizerId) || authMember.memberType === MemberType.ADMIN;
 	}
 
-	/** events saved before policies read as refundable until the day before the event (#129) */
+	/** events saved before policies read as refundable until the day before the event */
 	@ResolveField(() => RefundPolicy)
 	public refundPolicy(@Parent() event: Event): RefundPolicy {
 		return readRefundPolicy(event);

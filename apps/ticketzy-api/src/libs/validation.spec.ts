@@ -17,7 +17,7 @@ const fail = async (metatype: any, value: object): Promise<ValidationFailedExcep
 	throw new Error('expected a validation error');
 };
 
-/** the exact shape `SignupForm.tsx` sends for an organizer: the organization name is the nick (frontend F21) */
+/** the exact shape `SignupForm.tsx` sends for an organizer: the organization name is the nick */
 const organizerForm = (organization: string) => ({
 	memberEmail: 'ben@example.com',
 	memberPassword: 'longenough1',
@@ -25,7 +25,7 @@ const organizerForm = (organization: string) => ({
 	memberNick: organization,
 });
 
-describe('signupOrganizer input as the frontend sends it (#113)', () => {
+describe('signupOrganizer input as the frontend sends it', () => {
 	it('accepts "JJ Entertainment" as the organization name (16 characters, it was refused by Length(3, 12))', async () => {
 		const result: any = await run(MemberInput, organizerForm('JJ Entertainment'));
 		expect(result.memberNick).toBe('JJ Entertainment');

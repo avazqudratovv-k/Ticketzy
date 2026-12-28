@@ -26,7 +26,7 @@ describe('GraphQL schema (built without a database)', () => {
 		schema = await moduleRef.get(GraphQLSchemaFactory).create(loadResolvers());
 	});
 
-	it('builds, and has the 105 operations (43 queries, 62 mutations): none was renamed or dropped (101 before the follow feature went, #122; two account deletion operations, #123; getVenueTemplates, #130; five email operations, #135)', () => {
+	it('builds, and has the 105 operations (43 queries, 62 mutations): none was renamed or dropped (101 before the follow feature went; two account deletion operations; getVenueTemplates; five email operations)', () => {
 		expect(Object.keys(schema.getQueryType()!.getFields())).toHaveLength(43);
 		expect(Object.keys(schema.getMutationType()!.getFields())).toHaveLength(62);
 		for (const name of ['getEvents', 'getMember', 'getAllMembersByAdmin', 'updateMemberByAdmin', 'payOrder', 'imageUploader']) {
@@ -35,7 +35,7 @@ describe('GraphQL schema (built without a database)', () => {
 		}
 	});
 
-	it('has no follow operation, type or field left (#122)', () => {
+	it('has no follow operation, type or field left', () => {
 		const operations = [...Object.keys(schema.getQueryType()!.getFields()), ...Object.keys(schema.getMutationType()!.getFields())];
 		expect(operations.filter((name) => /follow|subscribe/i.test(name))).toEqual([]);
 		const typeNames = Object.keys(schema.getTypeMap()).filter((name) => /follow/i.test(name));
@@ -44,7 +44,7 @@ describe('GraphQL schema (built without a database)', () => {
 		expect(Object.keys(member.getFields()).filter((name) => /follow/i.test(name))).toEqual([]);
 	});
 
-	it('shows the caller\'s liked flag on events and on the answer of likeTargetEvent (#122)', () => {
+	it('shows the caller\'s liked flag on events and on the answer of likeTargetEvent', () => {
 		const event = schema.getType('Event') as GraphQLObjectType;
 		expect(String(event.getFields().meLiked.type)).toBe('[MeLiked!]');
 		expect(String(event.getFields().eventLikes.type)).toBe('Int!');
@@ -53,7 +53,7 @@ describe('GraphQL schema (built without a database)', () => {
 		expect(Object.keys(liked.getFields()).sort()).toEqual(['likeRefId', 'memberId', 'myFavorite']);
 	});
 
-	it('keeps the QR check-in operations exactly as they were and adds the ticket code ones beside them (#116)', () => {
+	it('keeps the QR check-in operations exactly as they were and adds the ticket code ones beside them', () => {
 		const args = (type: any, name: string) => Object.fromEntries(type.getFields()[name].args.map((arg: any) => [arg.name, String(arg.type)]));
 		expect(args(schema.getMutationType(), 'checkInTicket')).toEqual({ qrToken: 'String!', eventId: 'String' });
 		expect(args(schema.getQueryType(), 'checkInPreview')).toEqual({ qrToken: 'String!', eventId: 'String' });
@@ -64,7 +64,7 @@ describe('GraphQL schema (built without a database)', () => {
 		expect(Object.fromEntries(Object.entries(input.getFields()).map(([k, f]: any) => [k, String(f.type)]))).toEqual({ eventId: 'String!', ticketCode: 'String!' });
 	});
 
-	it('has the account deletion operations with their inputs and outputs (#123)', () => {
+	it('has the account deletion operations with their inputs and outputs', () => {
 		const fields = (type: any, name: string) => type.getFields()[name];
 		const args = (type: any, name: string) => Object.fromEntries(type.getFields()[name].args.map((arg: any) => [arg.name, String(arg.type)]));
 		expect(args(schema.getMutationType(), 'deleteMyAccount')).toEqual({ input: 'DeleteAccountInput!' });

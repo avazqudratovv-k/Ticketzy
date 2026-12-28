@@ -12,7 +12,7 @@ import { shapeIntoMongoObjectId } from '../../libs/config';
 export interface TokenPayload {
 	_id: string;
 	memberType: MemberType;
-	/** the member's tokenVersion when the token was made; a token without it counts as 0 (DECISIONS #135) */
+	/** the member's tokenVersion when the token was made; a token without it counts as 0 */
 	tv?: number;
 }
 
@@ -61,7 +61,7 @@ export class AuthService {
 	public async authenticate(token: string, options: { allowRestricted?: boolean } = {}): Promise<Member> {
 		const payload = await this.verifyToken(token);
 		const member = await this.loadMember(payload._id, options);
-		// a password reset or change raised the member's tokenVersion: tokens made before it are dead (DECISIONS #135)
+		// a password reset or change raised the member's tokenVersion: tokens made before it are dead
 		if ((payload.tv ?? 0) !== (member.tokenVersion ?? 0)) throw new UnauthorizedException(Message.NOT_AUTHENTICATED);
 		return member;
 	}

@@ -3,7 +3,7 @@
  * npm run migrate:member-indexes -- --apply (runs the plan)
  *
  * Replaces the unique indexes on members.memberEmail and members.memberPhone with the compound ones that also hold
- * deletedAt, so a deleted account no longer blocks its email (DECISIONS #123). Only indexes change, never a document.
+ * deletedAt, so a deleted account no longer blocks its email. Only indexes change, never a document.
  * With --apply it also needs MEMBER_INDEX_MIGRATION_CONFIRM set to the NAME of the Mongo variable it will use (MONGO_DEV or
  * MONGO_PROD), so it cannot hit a database by accident. Prints index names and variable names only, never a URI.
  */

@@ -19,7 +19,7 @@ import { OrderService } from '../order/order.service';
 import { TicketService } from '../ticket/ticket.service';
 import { RefundService } from '../refund/refund.service';
 
-// DECISIONS #121: an event whose endAt has passed is not public, even while the batch job has not set ENDED yet
+// an event whose endAt has passed is not public, even while the batch job has not set ENDED yet
 const hour = 3600000;
 const ago = (h: number) => new Date(Date.now() - h * hour);
 const ahead = (h: number) => new Date(Date.now() + h * hour);
@@ -99,7 +99,7 @@ describe('event-visibility helpers', () => {
 	});
 });
 
-describe('ended events on the public side (#121)', () => {
+describe('ended events on the public side', () => {
 	let eventModel: any;
 	let memberService: any;
 	let viewService: any;
@@ -250,7 +250,7 @@ describe('ended events on the public side (#121)', () => {
 	});
 });
 
-describe('ended events: likes, views, organizer counts, AI search (#121)', () => {
+describe('ended events: likes, views, organizer counts, AI search', () => {
 	it('getFavorites drops ended events in the pipeline, before paging', async () => {
 		const likeModel: any = { aggregate: jest.fn().mockReturnValue(exec([{ list: [], metaCounter: [] }])) };
 		await new LikeService(likeModel).getFavoriteEvents('m1' as any, { page: 1, limit: 5 } as any);
@@ -297,7 +297,7 @@ describe('ended events: likes, views, organizer counts, AI search (#121)', () =>
 	});
 });
 
-describe('getTicketTypes on an ended event (#121)', () => {
+describe('getTicketTypes on an ended event', () => {
 	const make = (doc: any) => {
 		const ticketTypes: any = { find: jest.fn().mockReturnValue({ sort: () => ({ exec: jest.fn().mockResolvedValue([{ _id: 't1' }]) }) }) };
 		const eventModel: any = { findById: jest.fn().mockReturnValue(select(doc)) };
@@ -326,7 +326,7 @@ describe('getTicketTypes on an ended event (#121)', () => {
 	});
 });
 
-describe('payOrder after the event ended (#121)', () => {
+describe('payOrder after the event ended', () => {
 	it.each(OVER)('refuses to take payment for an event that is %s', async (_name, over) => {
 		const BUYER = new ObjectId();
 		const E = new ObjectId();
@@ -340,7 +340,7 @@ describe('payOrder after the event ended (#121)', () => {
 	});
 });
 
-describe('the buyer keeps their own orders and tickets after the event ended (#121)', () => {
+describe('the buyer keeps their own orders and tickets after the event ended', () => {
 	const noEventFilter = (pipeline: any[]) => {
 		const text = JSON.stringify(pipeline);
 		// the only place an event's end time may appear is the explicit UPCOMING/PAST ticket filter the buyer asked for

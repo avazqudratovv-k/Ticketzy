@@ -160,7 +160,7 @@ export class OrganizerService {
 		const update: T = { $set: { memberStatus: to } };
 		if (action === 'reject') update.$set.rejectReason = reason;
 		else if (action !== 'suspend') update.$unset = { rejectReason: '' };
-		// the approval celebration (#120): set in the same update as the approval, dropped when the account is suspended
+		// the approval celebration: set in the same update as the approval, dropped when the account is suspended
 		if (action === 'verify') update.$set.approvalCelebrationPending = true;
 		if (action === 'suspend') update.$set.approvalCelebrationPending = false;
 
@@ -173,7 +173,7 @@ export class OrganizerService {
 				.exec();
 		}
 		if (!result) {
-			// approving needs a verified email address, checked in the same conditional update (DECISIONS #135)
+			// approving needs a verified email address, checked in the same conditional update
 			const verified = action === 'verify' ? { emailVerifiedAt: { $ne: null } } : {};
 			result = await this.memberModel
 				.findOneAndUpdate({ _id: memberId, memberType: MemberType.ORGANIZER, memberStatus: { $in: from }, ...verified }, update, { new: false })

@@ -9,7 +9,7 @@ const seated = (key: string, level: number, rows: number, seatsPerRow: number, x
 	key, name: key, kind: SectionKind.SEATED, level, rows, seatsPerRow, x, y, rotation, spacing: SectionSpacing.COMPACT, tierKey: 'GOLD',
 });
 
-/** FOOTBALL_STADIUM as it was stored before #138 */
+/** FOOTBALL_STADIUM as it was stored before the surround migration */
 const oldStadium = (): VenueLayoutSection[] => [
 	seated('LOWER_N', 1, 6, 30, 500, 170, 0),
 	seated('UPPER_N', 2, 5, 36, 500, 86, 0),
@@ -27,7 +27,7 @@ const apply = (sections: VenueLayoutSection[]) => {
 	return { plan, moved };
 };
 
-describe('planStadiumSurround (DECISIONS #138)', () => {
+describe('planStadiumSurround', () => {
 	it('moves the old football stadium outward, stacked tiers together, to a layout that meets both rules', () => {
 		const { plan, moved } = apply(oldStadium());
 		expect(plan.problems).toEqual([]);
@@ -63,7 +63,7 @@ describe('planStadiumSurround (DECISIONS #138)', () => {
 		expect(planStadiumSurround(alreadyClose, FIXED_PITCH)).toEqual({ moves: [], problems: [] });
 	});
 
-	it('the stands stored before #134 (tiers 0.5 apart) end 12 apart instead of overlapping after the move', () => {
+	it('the stands of older layouts (tiers 0.5 apart) end 12 apart instead of overlapping after the move', () => {
 		const stored = oldStadium();
 		const upper = { UPPER_N: 98, UPPER_S: 602 } as Record<string, number>;
 		stored.forEach((item) => (item.y = upper[item.key] ?? item.y));
@@ -127,7 +127,7 @@ const collection = (docs: any[]) => ({
 	}),
 });
 
-describe('migrate:stadium-surround (DECISIONS #138)', () => {
+describe('migrate:stadium-surround', () => {
 	const build = () => collection([venueDoc(1, 'Old Stadium', oldStadium()), venueDoc(2, 'New Stadium', instantiateTemplate('FOOTBALL_STADIUM').sections), venueDoc(3, 'Hall', oldStadium(), FocalAreaType.STAGE)]);
 
 	it('only looks at PITCH venues that have a layout', async () => {

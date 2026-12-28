@@ -86,7 +86,7 @@ export class CommentService {
 
     public async getComments(authMember: Member | null, input: CommentsInquiry): Promise<Comments> {
     const { commentRefId } = input.search;
-    // comments of an event that is not public (ended, draft, ...) are for its owner and admins only (#121)
+    // comments of an event that is not public (ended, draft, ...) are for its owner and admins only
     await this.eventService.assertEventReadable(authMember, commentRefId);
     const match: T = { commentGroup: CommentGroup.EVENT, commentRefId: commentRefId, commentStatus: CommentStatus.ACTIVE };
     const sort: T = { [input?.sort ?? 'createdAt']: input?.direction ?? Direction.DESC };
@@ -109,7 +109,7 @@ export class CommentService {
     ]).exec();
     if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
-    // a deleted member's comments stay, shown as "Deleted user" (#123)
+    // a deleted member's comments stay, shown as "Deleted user"
     for (const comment of result[0].list) comment.memberData = maskDeletedMember(comment.memberData);
     return result[0];
     }

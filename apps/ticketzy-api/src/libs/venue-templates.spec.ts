@@ -4,7 +4,7 @@ import { VENUE_TEMPLATES, VenueTemplateKey, getTemplateCapacity, getVenueTemplat
 import { computeLayoutCapacity, getVenueLayoutError } from './venue-layout';
 import { PITCH_CLEARANCE, SECTION_PLATE, getPitchClearance, getSectionBox, isInsideCanvas, withPlate } from './stadium-surround';
 
-describe('venue templates (DECISIONS #130)', () => {
+describe('venue templates', () => {
 	it('are the four asked for', () => {
 		expect(VENUE_TEMPLATES.map((template) => template.key)).toEqual(['CONCERT_HALL', 'ARENA', 'FOOTBALL_STADIUM', 'COMEDY_CLUB']);
 	});
@@ -95,7 +95,7 @@ describe('venue templates (DECISIONS #130)', () => {
 		expect(tooClose).toEqual([]);
 	});
 
-	// room for the run-off, advertising boards and dugouts the frontend draws around the pitch (DECISIONS #138)
+	// room for the run-off, advertising boards and dugouts the frontend draws around the pitch
 	it('FOOTBALL_STADIUM keeps every stand plate (seat block + 6) at least 16 units from the pitch on every side, inside 1000 x 700', () => {
 		expect(SECTION_PLATE).toBe(6);
 		expect(PITCH_CLEARANCE).toBe(16);

@@ -2,7 +2,7 @@ import { applyDecorators } from '@nestjs/common';
 import { Field, Int } from '@nestjs/graphql';
 import { IsInt, IsNotEmpty, Max, Min } from 'class-validator';
 
-/** every list query takes `page` and `limit`; both have a default and an upper bound (DECISIONS #91) */
+/** every list query takes `page` and `limit`; both have a default and an upper bound */
 export const DEFAULT_PAGE = 1;
 export const MAX_PAGE = 10000;
 export const DEFAULT_PAGE_LIMIT = 20;

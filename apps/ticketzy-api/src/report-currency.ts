@@ -1,6 +1,6 @@
 /**
  * npm run report:currency
- * Read-only: lists ticket types that are not in KRW and events that mix currencies (DECISIONS #95).
+ * Read-only: lists ticket types that are not in KRW and events that mix currencies.
  * It never writes anything; existing data is only reported.
  */
 import { config } from 'dotenv';

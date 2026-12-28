@@ -64,7 +64,7 @@ export class LikeService {
                 },
             },
             { $unwind: '$favoriteEvent' },
-            // only public events (APPROVED and not ended, #121)
+            // only public events (APPROVED and not ended)
             { $match: publicEventFilterAt('favoriteEvent') },
             lookupFavorite,
             { $unwind: '$favoriteEvent.memberData' },

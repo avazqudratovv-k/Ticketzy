@@ -12,7 +12,7 @@ const build = () =>
 		{ _id: 'verified', memberEmail: 'ok@example.com', emailVerifiedAt: verifiedAt },
 	]);
 
-describe('migrate:email-verified (DECISIONS #135)', () => {
+describe('migrate:email-verified', () => {
 	it('a dry run counts the members and changes nothing', async () => {
 		const members = build();
 		await expect(runEmailVerifiedMigration(members, { apply: false, now })).resolves.toEqual({ pending: 4, updated: 0 });

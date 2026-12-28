@@ -12,7 +12,7 @@ import { DemoMongoModels } from './demo-snapshot';
 @Module({
 	imports: [ConfigModule.forRoot(), DatabaseModule, ComponentsModule, MongooseModule.forFeature([
 			{ name: 'DemoSeedRecord', schema: DemoSeedRecordSchema },
-			// follows no longer exist in the API (#122); this model only lets reset:demo remove the ones an earlier seed created
+			// follows no longer exist in the API; this model only lets reset:demo remove the ones an earlier seed created
 			{ name: 'Follow', schema: LegacyFollowSchema },
 		])],
 })

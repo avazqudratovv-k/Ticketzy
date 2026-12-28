@@ -354,7 +354,7 @@ export class RefundService {
 	/**
 	 * Seats go back to AVAILABLE and soldQuantity drops (which also lifts SOLD_OUT), once per refund: the flag on the
 	 * Refund is claimed in one conditional update first, and given back if releasing fails. This also holds for a cancelled
-	 * event (#110): its counters follow its PAID orders. Nothing can be bought there, only APPROVED events sell.
+	 * event: its counters follow its PAID orders. Nothing can be bought there, only APPROVED events sell.
 	 */
 	private async releaseStock(order: Order, refund: Refund): Promise<void> {
 		const claimed = await this.refundModel

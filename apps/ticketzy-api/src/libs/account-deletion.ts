@@ -1,7 +1,7 @@
 import { DeletionBlockReason } from './enums/account.enum';
 import { MemberStatus } from './enums/member.enum';
 
-/** a deleted account keeps its email reserved for this many days (DECISIONS #123) */
+/** a deleted account keeps its email reserved for this many days */
 export const EMAIL_REUSE_DAYS = 30;
 /** the word a client must send to delete an account */
 export const DELETE_CONFIRMATION_WORD = 'DELETE';

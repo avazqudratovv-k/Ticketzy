@@ -1,5 +1,5 @@
 /**
- * Static content of the demo seed: names, venues, event texts (DECISIONS #108, #112). Everything is fictional and set in South Korea:
+ * Static content of the demo seed: names, venues, event texts. Everything is fictional and set in South Korea:
  * artists, bands and comedians are invented, football fixtures are invented matches between real K League 1 club names (no crests,
  * logos or player names) and say so in their description, venues have real Korean names but fictional seating layouts, phone
  * numbers are the 010-0000 test range. Texts exist in en, ko, ru and uz, the locales the app stores translations for.

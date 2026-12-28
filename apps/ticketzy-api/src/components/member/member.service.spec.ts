@@ -40,7 +40,7 @@ describe('MemberService signup and login', () => {
 		expect(result.accessToken).toBe('token');
 	});
 
-	it('signup starts unverified, saves the language, and sends the verification link in the background (DECISIONS #135)', async () => {
+	it('signup starts unverified, saves the language, and sends the verification link in the background', async () => {
 		const emailAuth = { sendVerificationInBackground: jest.fn() };
 		service = new MemberService(memberModel, {} as any, authService, {} as any, {} as any, {} as any, emailAuth as any);
 
@@ -86,7 +86,7 @@ describe('MemberService signup and login', () => {
 		await expect(service.signupUser(input())).rejects.toThrow(Message.USED_MEMBER_EMAIL_NICK_OR_PHONE);
 	});
 
-	describe('email of a deleted account (DECISIONS #123)', () => {
+	describe('email of a deleted account', () => {
 		const DAY = 24 * 60 * 60 * 1000;
 		const deleted = (id: string, deletedAgoDays: number, extra: any = {}) => {
 			const deletedAt = new Date(Date.now() - deletedAgoDays * DAY);
@@ -365,7 +365,7 @@ describe('MemberService.updateMemberByAdmin keeps organizer status changes audit
 		expect(memberModel.findOneAndUpdate).not.toHaveBeenCalled();
 	});
 
-	it('an admin cannot set DELETE (accounts are deleted by their owner only, #123), before any database call', async () => {
+	it('an admin cannot set DELETE (accounts are deleted by their owner only), before any database call', async () => {
 		const { memberModel, service } = build({ _id: 'u1', memberType: MemberType.USER });
 
 		await expect(service.updateMemberByAdmin(ADMIN as any, { _id: 'u1' as any, memberStatus: MemberStatus.DELETE })).rejects.toThrow(
@@ -429,7 +429,7 @@ describe('MemberService.updateMemberByAdmin keeps organizer status changes audit
 		expect(memberModel.findOne).not.toHaveBeenCalled();
 		expect(memberModel.findOneAndUpdate).toHaveBeenCalledTimes(2);
 	});
-	describe('password reset and audit (DECISIONS #93)', () => {
+	describe('password reset and audit', () => {
 		it('refuses to set the password of another ADMIN, writes an audit entry for the attempt and changes nothing', async () => {
 			const { memberModel, auditLogService, authService, service } = build({ _id: 'admin-2', memberType: MemberType.ADMIN });
 
@@ -463,7 +463,7 @@ describe('MemberService.updateMemberByAdmin keeps organizer status changes audit
 				const { memberModel, auditLogService, service } = build({ _id: 'x1', memberType }, { _id: 'x1' });
 				await service.updateMemberByAdmin(ADMIN as any, { _id: 'x1' as any, memberPassword: 'newpassword1' });
 				expect(memberModel.findOneAndUpdate.mock.calls[0][1].$set.memberPassword).toBe('hash-of-newpassword1');
-				// an admin-set password ends the member's sessions (#135)
+				// an admin-set password ends the member's sessions
 				expect(memberModel.findOneAndUpdate.mock.calls[0][1].$inc).toEqual({ tokenVersion: 1 });
 				expect(auditLogService.record).toHaveBeenCalledWith(
 					expect.objectContaining({ action: AuditAction.MEMBER_UPDATED_BY_ADMIN, targetId: 'x1', meta: { changedFields: ['memberPassword'] } }),
@@ -509,7 +509,7 @@ describe('MemberService.updateMemberByAdmin keeps organizer status changes audit
 	});
 });
 
-describe('MemberService approval celebration (DECISIONS #120)', () => {
+describe('MemberService approval celebration', () => {
 	let stored: any;
 	let memberModel: any;
 	let service: MemberService;
@@ -573,7 +573,7 @@ describe('MemberService approval celebration (DECISIONS #120)', () => {
 	});
 });
 
-describe('MemberService.updateMember and sessions (DECISIONS #135)', () => {
+describe('MemberService.updateMember and sessions', () => {
 	const ID = 'u1';
 	const build = () => {
 		const stored: any = { _id: ID, memberType: MemberType.USER, memberStatus: MemberStatus.ACTIVE, tokenVersion: 0 };

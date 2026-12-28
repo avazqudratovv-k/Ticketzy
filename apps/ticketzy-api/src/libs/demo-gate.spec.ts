@@ -28,7 +28,7 @@ const world = (withForeignOrder: boolean) => {
 };
 const state = (m: Record<string, FakeModel>) => JSON.stringify(Object.entries(m).map(([name, model]) => [name, model.docs]));
 
-describe('the check before the demo seed or reset removes anything (DECISIONS #132)', () => {
+describe('the check before the demo seed or reset removes anything', () => {
 	it('reads --dry-run from the arguments', () => {
 		expect(isDryRun(['node', 'seed-demo.ts', '--dry-run'])).toBe(true);
 		expect(isDryRun(['node', 'seed-demo.ts'])).toBe(false);

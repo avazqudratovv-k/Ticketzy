@@ -1,5 +1,5 @@
 /**
- * One-off (DECISIONS #135): every member that exists when email verification ships counts as verified, so nobody is locked
+ * One-off: every member that exists when email verification ships counts as verified, so nobody is locked
  * out of buying. Sets `emailVerifiedAt` on members that have none (a missing field and null both count), demo accounts
  * and deleted accounts included; members who already have a value are never touched, so it can be run again. New sign-ups
  * start unverified and are not affected, as long as the script runs once, right after the deploy that adds the field.

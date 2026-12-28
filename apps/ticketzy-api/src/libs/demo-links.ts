@@ -1,5 +1,5 @@
 /**
- * Records of other people that point at demo data (DECISIONS #132). Before `seed:demo` or `reset:demo` removes anything, this
+ * Records of other people that point at demo data. Before `seed:demo` or `reset:demo` removes anything, this
  * counts, per collection, what NON-demo accounts wrote about demo events, venues and organizers: their orders and tickets,
  * refunds and payments, comments, likes and views, chat messages, notifications and their own events at a demo venue.
  *

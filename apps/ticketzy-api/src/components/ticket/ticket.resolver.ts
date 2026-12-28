@@ -65,7 +65,7 @@ export class TicketResolver {
 		return await this.ticketService.checkInPreview(memberId, memberType, qrToken, eventId ? shapeIntoMongoObjectId(eventId) : undefined);
 	}
 
-	/** gate fallback when the camera fails: check in by the ticket code printed under the QR code (#116) */
+	/** gate fallback when the camera fails: check in by the ticket code printed under the QR code */
 	@Roles(MemberType.ORGANIZER, MemberType.ADMIN)
 	@UseGuards(RolesGuard, ActiveOrganizerGuard)
 	@Mutation(() => CheckInResult)

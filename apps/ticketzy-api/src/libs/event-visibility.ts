@@ -3,8 +3,8 @@ import { Message } from './enums/common.enum';
 import { EventStatus, publicEventStatus } from './enums/event.enum';
 
 /**
- * Public visibility of an event (#121): APPROVED and not ended. "Ended" is decided by comparing `endAt` with the clock, never
- * by waiting for the batch job that sets ENDED (#39, #102), so an APPROVED event past its end time is already hidden.
+ * Public visibility of an event: APPROVED and not ended. "Ended" is decided by comparing `endAt` with the clock, never
+ * by waiting for the batch job that sets ENDED, so an APPROVED event past its end time is already hidden.
  */
 export const isEventEnded = (event: { eventStatus?: EventStatus; endAt?: Date | string | null }, now: Date = new Date()): boolean =>
 	event.eventStatus === EventStatus.ENDED || (!!event.endAt && new Date(event.endAt).getTime() <= now.getTime());

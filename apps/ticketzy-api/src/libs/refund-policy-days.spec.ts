@@ -2,7 +2,7 @@ import { Message } from './enums/common.enum';
 import { RefundPolicyType } from './enums/event.enum';
 import { buildRefundPolicy, getRefundDeadline, getRefundPolicyError, isBeforeRefundDeadline, readRefundPolicy } from './refund-policy';
 
-describe('refund policy per event (DECISIONS #129)', () => {
+describe('refund policy per event', () => {
 	describe('getRefundDeadline with daysBefore', () => {
 		const start = new Date('2026-12-20T10:00:00Z'); // 19:00 on 12-20 in Seoul
 

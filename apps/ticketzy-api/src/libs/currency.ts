@@ -1,6 +1,6 @@
 import { TicketCurrency } from './enums/ticket.enum';
 
-/** every event sells in one currency, and it is KRW: payouts add the orders of an event up as whole won (DECISIONS #76, #95) */
+/** every event sells in one currency, and it is KRW: payouts add the orders of an event up as whole won */
 export const EVENT_CURRENCY = TicketCurrency.KRW;
 
 export interface CurrencyRow {

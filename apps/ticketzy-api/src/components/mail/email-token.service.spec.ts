@@ -7,7 +7,7 @@ const MEMBER = 'member-1';
 const OTHER = 'member-2';
 const minutes = (count: number) => count * 60_000;
 
-describe('EmailTokenService (DECISIONS #135)', () => {
+describe('EmailTokenService', () => {
 	let model: FakeModel;
 	let service: EmailTokenService;
 

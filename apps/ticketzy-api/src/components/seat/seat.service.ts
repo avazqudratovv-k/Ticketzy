@@ -163,7 +163,7 @@ export class SeatService {
 		return result.modifiedCount;
 	}
 
-	/** gives back every seat the member holds on any event (account deletion, #123); returns how many */
+	/** gives back every seat the member holds on any event (account deletion); returns how many */
 	public async releaseAllHoldsOf(memberId: ObjectId): Promise<number> {
 		const result = await this.eventSeatModel
 			.updateMany({ heldBy: memberId, seatStatus: SeatStatus.HELD }, { seatStatus: SeatStatus.AVAILABLE, $unset: { heldBy: 1, heldUntil: 1 } })

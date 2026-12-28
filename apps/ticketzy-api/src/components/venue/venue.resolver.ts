@@ -67,7 +67,7 @@ export class VenueResolver {
 	}
 }
 
-/** layouts saved before focal areas and levels carry neither; they read as a default stage and floor level (#127, #128) */
+/** layouts saved before focal areas and levels carry neither; they read as a default stage and floor level */
 @Resolver(() => VenueLayout)
 export class VenueLayoutResolver {
 	@ResolveField(() => FocalArea)

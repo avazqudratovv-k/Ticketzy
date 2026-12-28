@@ -1,7 +1,7 @@
 /**
  * npm run reset:demo
- * Removes what `seed:demo` created and nothing else (DECISIONS #108): the manifest decides, see libs/demo-manifest.ts.
- * Same guards as the seed, and the same check of records of other accounts that point at demo data (DECISIONS #132):
+ * Removes what `seed:demo` created and nothing else: the manifest decides, see libs/demo-manifest.ts.
+ * Same guards as the seed, and the same check of records of other accounts that point at demo data:
  * `-- --dry-run` reports and changes nothing, a real run stops while the count is not 0 unless DEMO_SEED_KEEP_LINKED=true.
  * Prints counts only.
  */

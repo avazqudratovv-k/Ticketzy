@@ -1,5 +1,5 @@
 /**
- * The check that runs before `seed:demo` or `reset:demo` removes anything (DECISIONS #132): what do other accounts' records
+ * The check that runs before `seed:demo` or `reset:demo` removes anything: what do other accounts' records
  * say about the demo data? Prints counts only. `--dry-run` stops after the report and changes nothing; a real run stops with a
  * clear error while the count is not 0, unless DEMO_SEED_KEEP_LINKED=true says to keep the linked demo records.
  */

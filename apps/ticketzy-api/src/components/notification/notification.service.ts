@@ -55,7 +55,7 @@ export class NotificationService {
 			.exec();
 
 		if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
-		// the author of a notification may have deleted their account since (#123)
+		// the author of a notification may have deleted their account since
 		for (const notification of result[0].list) notification.authorData = maskDeletedMember(notification.authorData);
 		return result[0];
 	}

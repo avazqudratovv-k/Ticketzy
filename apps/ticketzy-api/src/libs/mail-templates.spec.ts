@@ -5,7 +5,7 @@ import { EventLocale } from './enums/event.enum';
 
 const LINK = 'https://shop.example/reset-password?token=abc_DEF-123';
 
-describe('email templates (DECISIONS #135)', () => {
+describe('email templates', () => {
 	const cases = Object.values(EventLocale).flatMap((lang) => Object.values(EmailTokenPurpose).map((purpose) => [lang, purpose] as const));
 
 	it.each(cases)('%s / %s: short subject, one button link, validity, ignore line, a text version with the link, no images or tracking', (lang, purpose) => {

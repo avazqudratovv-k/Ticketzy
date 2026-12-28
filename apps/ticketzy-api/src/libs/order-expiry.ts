@@ -4,7 +4,7 @@ import { SeatStatus } from './enums/event.enum';
 import { OrderStatus, TicketTypeStatus } from './enums/ticket.enum';
 
 /**
- * Expiry of abandoned orders and seat holds, shared by the batch job and by the API (DECISIONS #102).
+ * Expiry of abandoned orders and seat holds, shared by the batch job and by the API.
  * The batch app may be asleep (free tier), so the API runs the same code lazily: when stock is short, when ticket types
  * are read and when a buyer reads their own orders. Every step is a conditional update, so running it twice, or in the
  * API and the batch app at the same moment, releases an order exactly once.

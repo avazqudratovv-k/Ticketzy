@@ -90,7 +90,7 @@ beforeAll(() => {
 	process.env.QR_SECRET = 'test-qr-secret';
 });
 
-describe('deleting an account: the buyer (DECISIONS #123)', () => {
+describe('deleting an account: the buyer', () => {
 	it('sets DELETE and adds the two tags, and changes no other value of the member', async () => {
 		const ctx = build();
 		const before = { ...ctx.asMember(BUYER) };
@@ -193,7 +193,7 @@ describe('deleting an account: the buyer (DECISIONS #123)', () => {
 	});
 });
 
-describe('deleting an account: the organizer (DECISIONS #123)', () => {
+describe('deleting an account: the organizer', () => {
 	const withEvents = (extra: any[]) => {
 		const ctx = build();
 		ctx.events.docs.length = 0;

@@ -2,7 +2,7 @@ import { Schema } from 'mongoose';
 import { EmailTokenPurpose } from '../enums/email-token.enum';
 
 /**
- * One-time links sent by email (DECISIONS #135). Only the SHA-256 hash of the token is stored, never the token. A token is
+ * One-time links sent by email. Only the SHA-256 hash of the token is stored, never the token. A token is
  * usable while `usedAt` and `revokedAt` are empty and `expiresAt` is in the future; using it is one conditional update.
  */
 const EmailTokenSchema = new Schema(

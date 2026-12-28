@@ -11,7 +11,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
 import { enforceAccountDeleteLimit } from '../../libs/rate-limit';
 
-/** Deleting one's own account (DECISIONS #123). USER and ORGANIZER only: admins are refused by the role guard. */
+/** Deleting one's own account. USER and ORGANIZER only: admins are refused by the role guard. */
 @Resolver()
 export class AccountResolver {
 	private readonly logger = new Logger(AccountResolver.name);

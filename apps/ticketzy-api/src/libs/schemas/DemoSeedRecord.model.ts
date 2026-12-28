@@ -2,7 +2,7 @@ import { Schema } from 'mongoose';
 
 /**
  * Written only by `npm run seed:demo`: one row per root document (member, venue, event) that the demo seed created.
- * `reset:demo` removes exactly what these rows point at, plus what hangs off it (DECISIONS #108). The API never reads it.
+ * `reset:demo` removes exactly what these rows point at, plus what hangs off it. The API never reads it.
  */
 const DemoSeedRecordSchema = new Schema(
 	{

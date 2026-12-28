@@ -63,3 +63,10 @@ uploads/
 # personal Claude Code settings
 .claude/settings.local.json
 
+
+# local AI tooling and working notes
+.agents/
+.claude/
+/skills/
+skills-lock.json
+docs/ai/

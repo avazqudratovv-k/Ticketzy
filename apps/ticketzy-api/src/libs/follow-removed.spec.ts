@@ -3,8 +3,8 @@ import { join } from 'path';
 import MemberSchema from './schemas/Member.model';
 import { Message } from './enums/common.enum';
 
-/** following organizers was removed (#122); the GraphQL side is checked in schema.spec.ts */
-describe('follow feature removed (#122)', () => {
+/** following organizers was removed; the GraphQL side is checked in schema.spec.ts */
+describe('follow feature removed', () => {
 	it('has no follow module, schema or DTO files', () => {
 		for (const path of ['../components/follow', './dto/follow', './schemas/Follow.model.ts']) {
 			expect(existsSync(join(__dirname, path))).toBe(false);

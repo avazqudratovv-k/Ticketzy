@@ -2,7 +2,7 @@ import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { VenueType } from '../../enums/event.enum';
 import { VenueLayout } from './venue';
 
-/** the layout editor and the seed start from the same server-side data (DECISIONS #130) */
+/** the layout editor and the seed start from the same server-side data */
 @ObjectType()
 export class VenueTemplate {
 	@Field(() => String, { description: 'CONCERT_HALL, ARENA, FOOTBALL_STADIUM or COMEDY_CLUB' })

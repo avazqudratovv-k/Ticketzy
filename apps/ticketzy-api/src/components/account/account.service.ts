@@ -20,7 +20,7 @@ import { PayoutService } from '../payout/payout.service';
 import { SeatService } from '../seat/seat.service';
 
 /**
- * Soft delete of one's own account (DECISIONS #123). The member document, orders, tickets, events and comments all stay as
+ * Soft delete of one's own account. The member document, orders, tickets, events and comments all stay as
  * they are; the status becomes DELETE and two tags are added. Nothing is anonymized.
  */
 @Injectable()
@@ -42,7 +42,7 @@ export class AccountService {
 		if (member.memberType !== MemberType.ORGANIZER) return [];
 		const now = new Date();
 		const inReview = { organizerId: member._id, eventStatus: EventStatus.PENDING };
-		// "not ended" is decided by the clock, like the public rule (#121), not by waiting for the batch job
+		// "not ended" is decided by the clock, like the public rule, not by waiting for the batch job
 		const notEnded = { organizerId: member._id, eventStatus: EventStatus.APPROVED, endAt: { $gt: now } };
 
 		const [reviewCount, reviewRows, openCount, openRows, payouts] = await Promise.all([

@@ -14,7 +14,7 @@ export interface RedeemedToken {
 
 export const invalidTokenError = (): CodedException => new CodedException(Message.INVALID_OR_EXPIRED_TOKEN, 'INVALID_OR_EXPIRED_TOKEN', 400);
 
-/** the one-time tokens (DECISIONS #135): only the SHA-256 hash is stored, a new token revokes the older ones, a token works once */
+/** the one-time tokens: only the SHA-256 hash is stored, a new token revokes the older ones, a token works once */
 @Injectable()
 export class EmailTokenService {
 	constructor(@InjectModel('EmailToken') private readonly emailTokenModel: Model<any>) {}

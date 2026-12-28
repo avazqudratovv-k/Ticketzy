@@ -18,7 +18,7 @@ import { getEventRank, getOrganizerRank } from './lib/rank';
 import { expireStaleOrders, releaseExpiredSeatHolds } from 'apps/ticketzy-api/src/libs/order-expiry';
 
 const RANK_WRITE_CHUNK = 500;
-/** a payout that became due longer ago than this is only marked as notified, never announced (DECISIONS #119) */
+/** a payout that became due longer ago than this is only marked as notified, never announced */
 export const PAYOUT_NOTICE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const PAYOUT_NOTICE_PAGE = 200;
 const PAYOUT_NOTICE_MAX_PAGES = 20;
@@ -37,7 +37,7 @@ export class BatchService {
 	) {}
 
 	/**
-	 * Ranks are computed first and written after, so a rank is never zero in between (DECISIONS #96; the old rollback job
+	 * Ranks are computed first and written after, so a rank is never zero in between (the old rollback job
 	 * zeroed every rank and the top jobs refilled them 20 and 40 minutes later). Only documents whose rank changed are written.
 	 */
 	public async batchTopEvents(): Promise<void> {
@@ -77,7 +77,7 @@ export class BatchService {
 	/**
 	 * PENDING_PAYMENT orders past expiresAt become EXPIRED and give their seats or stock back, then every seat whose
 	 * hold has run out goes back to AVAILABLE. The code is shared with the API (`libs/order-expiry.ts`), which runs it
-	 * lazily when this app is asleep (DECISIONS #102); the status flip is a conditional update, so an order is only ever
+	 * lazily when this app is asleep; the status flip is a conditional update, so an order is only ever
 	 * released once even if the API, this job, a buyer paying or a cancel happen at the same moment.
 	 */
 	public async batchExpireOrders(): Promise<void> {
@@ -122,12 +122,12 @@ export class BatchService {
 	}
 
 	/**
-	 * "Payout is due" notices (DECISIONS #119). The payout status is computed, not stored (#77), so nothing happens when an event
+	 * "Payout is due" notices. The payout status is computed, not stored, so nothing happens when an event
 	 * becomes DUE; this job finds DUE events that were never claimed. The claim is one conditional update on the event
 	 * (`payoutDueNotifiedAt` still missing): only the run that wins it writes notifications, so two runs or two instances send
 	 * one notice per event. A payout that became due more than 7 days ago is claimed but not announced, which is also what
 	 * keeps the first run (and old demo data) from sending a burst. A notification that fails after the claim is lost, as
-	 * everywhere else (#22).
+	 * everywhere else.
 	 */
 	public async batchNotifyDuePayouts(now: Date = new Date()): Promise<number> {
 		const oldestToAnnounce = now.getTime() - PAYOUT_NOTICE_MAX_AGE_MS;

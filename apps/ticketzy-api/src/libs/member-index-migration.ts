@@ -1,7 +1,7 @@
 import { MEMBER_EMAIL_INDEX, MEMBER_PHONE_INDEX, MemberIndexSpec } from './member-indexes';
 
 /**
- * One-off replacement of the unique indexes on `members` (DECISIONS #123): the old single-field unique indexes on
+ * One-off replacement of the unique indexes on `members`: the old single-field unique indexes on
  * `memberEmail` and `memberPhone` become the compound ones that also hold `deletedAt`. Only indexes are touched, never a
  * document. The new indexes are created first and the old ones dropped only after every creation worked, so there is no
  * moment without a uniqueness guarantee. Running it twice changes nothing the second time.

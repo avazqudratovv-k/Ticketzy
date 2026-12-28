@@ -487,7 +487,7 @@ describe('RefundService', () => {
 		const cancelled = () => build({ eventStatus: EventStatus.CANCELLED });
 		const eventOf = (ctx: ReturnType<typeof build>) => ctx.events.docs[0] as any;
 
-		it('refunds every PAID order, releases seats and stock (#110), notifies buyers and organizer, and audits', async () => {
+		it('refunds every PAID order, releases seats and stock, notifies buyers and organizer, and audits', async () => {
 			const ctx = cancelled();
 			const a = await ctx.addPaidOrder(2);
 			const b = await ctx.addPaidOrder(1, OTHER_BUYER);
@@ -506,7 +506,7 @@ describe('RefundService', () => {
 			expect(ctx.refunds.docs[0].reason).toBe('Artist is ill');
 			expect(ctx.providerRefund).toHaveBeenCalledTimes(2);
 
-			// the counters follow the PAID orders (none are left), as for any other refund (#110)
+			// the counters follow the PAID orders (none are left), as for any other refund
 			expect(ctx.seats.docs.every((s) => s.seatStatus === SeatStatus.AVAILABLE)).toBe(true);
 			expect(ctx.sold()).toBe(0);
 			expect(ctx.refunds.docs.every((r) => r.stockReleased === true)).toBe(true);
@@ -576,7 +576,7 @@ describe('RefundService', () => {
 			expect(ctx.providerRefund).toHaveBeenCalledTimes(120);
 		});
 
-		it('regression #110: a reserved and a general-admission cancelled event end with sold counters equal to their PAID orders, and a re-run releases nothing twice', async () => {
+		it('regression: a reserved and a general-admission cancelled event end with sold counters equal to their PAID orders, and a re-run releases nothing twice', async () => {
 			for (const seating of [SeatingType.RESERVED, SeatingType.GENERAL]) {
 				const ctx = build({ eventStatus: EventStatus.CANCELLED, seating });
 				await ctx.addPaidOrder(2);
@@ -719,7 +719,7 @@ describe('RefundService', () => {
 	});
 });
 
-/** DECISIONS #129: the refund policy of the event (snapshotted on the order) is enforced by the server */
+/** the refund policy of the event (snapshotted on the order) is enforced by the server */
 describe('RefundService refund policy', () => {
 	beforeEach(() => freezeClock(FIXED_NOW));
 	afterEach(() => jest.useRealTimers());

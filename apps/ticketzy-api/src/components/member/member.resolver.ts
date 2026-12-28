@@ -41,7 +41,7 @@ export class MemberResolver {
 	}
 
 	/**
-	 * Personal data (DECISIONS #90): phone, warnings, blocks and the deletion date are for the member and admins only.
+	 * Personal data: phone, warnings, blocks and the deletion date are for the member and admins only.
 	 * Full name and address are shown publicly only for ORGANIZER accounts, where they are the organization name and
 	 * address of the public organizer page; for buyers and admins they are private too.
 	 */
@@ -71,7 +71,7 @@ export class MemberResolver {
 	}
 
 	/**
-	 * Email state (#135): the member themselves and admins see it. A response that carries an accessToken (sign-up, login,
+	 * Email state: the member themselves and admins see it. A response that carries an accessToken (sign-up, login,
 	 * updateMember) belongs to a caller who just proved who they are, so it is shown there too.
 	 */
 	@ResolveField(() => Boolean, { nullable: true })
@@ -84,7 +84,7 @@ export class MemberResolver {
 		return this.isSelfOrAdmin(member, context) || member.accessToken ? (member.memberLang ?? EventLocale.EN) : null;
 	}
 
-	/** deletion tags are admin only, also hidden from the member themselves (#123); a deleted member cannot sign in anyway */
+	/** deletion tags are admin only, also hidden from the member themselves; a deleted member cannot sign in anyway */
 	private isAdmin(context: any): boolean {
 		return context?.req?.body?.authMember?.memberType === MemberType.ADMIN;
 	}
@@ -119,7 +119,7 @@ export class MemberResolver {
 		return member.commissionOverride && this.isSelfOrAdmin(member, context) ? member.commissionOverride : null;
 	}
 
-	/** self only, admins included: the flag drives a screen of the organizer, nobody else has a use for it (#120) */
+	/** self only, admins included: the flag drives a screen of the organizer, nobody else has a use for it */
 	@ResolveField(() => Boolean, { nullable: true })
 	public approvalCelebrationPending(@Parent() member: Member, @Context() context: any): boolean | null {
 		const authMember = context?.req?.body?.authMember;
@@ -270,7 +270,7 @@ export class MemberResolver {
 
 		if (!validUploadTargets.includes(target)) throw new Error(Message.BAD_REQUEST);
 
-		// all or nothing: one rejected file removes the files already written and fails the request (#117)
+		// all or nothing: one rejected file removes the files already written and fails the request
 		try {
 			return await saveVerifiedImages(files, target);
 		} catch (err) {

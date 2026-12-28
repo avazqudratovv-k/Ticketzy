@@ -1,5 +1,5 @@
 /**
- * Creates the demo data by walking the plan of libs/demo-plan.ts and calling the real services (DECISIONS #108): events go
+ * Creates the demo data by walking the plan of libs/demo-plan.ts and calling the real services: events go
  * through create, submit and approve, every order through holdSeats, createCheckout and payOrder, refunds, check-ins,
  * cancellations and payouts through their services, so seat counters, sold counters, commission and audit entries are what the
  * API itself would have produced. Dates are then moved back in time with direct updates, because the API only works "now".
@@ -112,7 +112,7 @@ export class DemoSeeder {
 	private moderationSkipped = 0;
 	private refundCounts = { buyer: 0, admin: 0, adminAfterDeadline: 0, adminByPolicy: 0 };
 	/**
-	 * DEMO_SEED_KEEP_LINKED (#132): demo members, venues and events that other accounts' records point at were not reset. They are
+	 * DEMO_SEED_KEEP_LINKED: demo members, venues and events that other accounts' records point at were not reset. They are
 	 * reused as they are: never created again, never changed, and the plan events that match a kept event are skipped.
 	 */
 	private keepMode = false;
@@ -169,7 +169,7 @@ export class DemoSeeder {
 	/**
 	 * Submitting an event starts the AI moderation in the background. A seed has no AI (and 56 "not checked" warnings tell
 	 * nothing), so this one seeder instance swaps the moderation of its own EventService for a counter; the production service
-	 * is untouched (DECISIONS #109). One summary line is logged at the end.
+	 * is untouched. One summary line is logged at the end.
 	 */
 	private skipModeration(): void {
 		(this.eventService as any).aiModerationService = {
@@ -257,7 +257,7 @@ export class DemoSeeder {
 		for (let start = 0; start < items.length; start += size) await Promise.all(items.slice(start, start + size).map(work));
 	}
 
-	/** KEPT RECORDS (#132): demo roots that the reset left in place because other accounts use them */
+	/** KEPT RECORDS: demo roots that the reset left in place because other accounts use them */
 
 	private async loadKept(): Promise<void> {
 		const [memberIds, venueIds, eventIds] = await Promise.all([
@@ -303,17 +303,17 @@ export class DemoSeeder {
 				memberType: MemberType.ORGANIZER,
 				memberStatus: MemberStatus.PENDING, // organizers sign up as PENDING; the admin action below brings them to their final status
 				memberAuthType: MemberAuthType.EMAIL,
-				emailVerifiedAt: this.now, // demo addresses are not real inboxes: they count as verified (#135)
+				emailVerifiedAt: this.now, // demo addresses are not real inboxes: they count as verified
 				memberNick: account.nick,
 				memberFullName: account.fullName,
 				memberAddress: account.address,
 				memberPhone: account.phone,
 				memberDesc: account.desc,
-				memberImage: demoLogoPath(account.key), // a committed SVG monogram (#131)
+				memberImage: demoLogoPath(account.key), // a committed SVG monogram
 			});
 			if (account.outcome === 'verify') {
 				await this.organizerService.verifyOrganizerByAdmin(this.admin._id, _id as any);
-				// the seeded organizers were approved long ago: no celebration screen waits for them (#120)
+				// the seeded organizers were approved long ago: no celebration screen waits for them
 				await this.models.member.updateOne({ _id }, { $set: { approvalCelebrationPending: false } }, { timestamps: false, overwriteImmutable: true } as any).exec();
 			}
 			if (account.outcome === 'reject') await this.organizerService.rejectOrganizerByAdmin(this.admin._id, { memberId: _id, reason: account.rejectReason } as any);
@@ -366,7 +366,7 @@ export class DemoSeeder {
 				venueAddress: venue.address,
 				venueCoordinates: venue.coordinates,
 				venueTimezone: 'Asia/Seoul',
-				// templates bring their own stage or pitch and levels; a PITCH is stored with the server's fixed geometry (#127, #128)
+				// templates bring their own stage or pitch and levels; a PITCH is stored with the server's fixed geometry
 				venueLayout: { sections: venue.sections, ...(venue.focalArea ? { focalArea: venue.focalArea } : {}) },
 				venueImages: venue.images,
 				memberId: this.organizers[venue.owner]._id,
@@ -539,7 +539,7 @@ export class DemoSeeder {
 	/** hold, checkout and pay (or cancel or fail) exactly as the API's three calls do */
 	private async placeOrder(buyer: any, event: any, spec: { seatIds?: string[]; items?: any[]; forced?: string }, plan: PlanEvent): Promise<Placed> {
 		if (spec.seatIds) await this.seatService.holdSeats(buyer._id, event._id, spec.seatIds as any);
-		// a non-refundable event needs the buyer's explicit confirmation, exactly as in the app (#129)
+		// a non-refundable event needs the buyer's explicit confirmation, exactly as in the app
 		const acknowledge = plan.refundPolicy.policyType === RefundPolicyType.NON_REFUNDABLE ? { acknowledgeNonRefundable: true } : {};
 		const order: any = await this.orderService.createCheckout(buyer._id, { eventId: event._id, seatIds: spec.seatIds, items: spec.items, ...acknowledge } as any);
 		const base = { orderId: order._id, buyerId: buyer._id, toRefund: false, protectedOrder: false, checkIn: false };
@@ -595,7 +595,7 @@ export class DemoSeeder {
 		const limit = Math.min(this.now.getTime() - 10 * MINUTE, plan.shiftDays ? plan.startAt.getTime() - DAY : Infinity);
 		const when = (item: Placed) => new Date(Math.min(limit, item.at.getTime() + randomInt(rng, 2, 120) * HOUR));
 		// A buyer is bound to the real refund deadline. An event that starts tomorrow (Seoul) is past it from midnight, so a
-		// refund the plan gives to the buyer is then done by an admin, which the policy allows after the deadline (#109).
+		// refund the plan gives to the buyer is then done by an admin, which the policy allows after the deadline.
 		const policy = plan.refundPolicy;
 		const route = getRefundRoute(built.event.startAt, VENUE_TIMEZONE, new Date(), policy);
 		const routeReason = getRefundRouteReason(built.event.startAt, VENUE_TIMEZONE, new Date(), policy);
@@ -738,7 +738,7 @@ export class DemoSeeder {
 	}
 
 	/**
-	 * The "payout is due" job (#119) would announce every seeded payout that is due at the moment of the seed. They are history,
+	 * The "payout is due" job would announce every seeded payout that is due at the moment of the seed. They are history,
 	 * so each one is claimed here, the way the job claims it (the 7 day rule alone would let a payout that became due 3 days ago
 	 * through). A payout that is not due yet is left alone: it is announced for real when it becomes due.
 	 */

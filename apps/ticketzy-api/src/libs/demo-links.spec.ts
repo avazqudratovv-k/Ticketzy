@@ -37,7 +37,7 @@ const world = () => {
 	return { m, admin, organizer, buyer, real, realOrganizer, venue, event, order, conversation };
 };
 
-describe('records of other accounts that point at demo data (DECISIONS #132)', () => {
+describe('records of other accounts that point at demo data', () => {
 	it('finds nothing in a world that only the seed and its admin wrote in', async () => {
 		const { m } = world();
 		const links = await findLinkedRecords(models(m));

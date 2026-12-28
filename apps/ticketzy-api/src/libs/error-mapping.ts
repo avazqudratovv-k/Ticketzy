@@ -12,9 +12,9 @@ export interface SafeGraphQLError {
 	message: string;
 	/** only on RATE_LIMITED: whole seconds until the client may try again */
 	retryAfterSeconds?: number;
-	/** only on VALIDATION_FAILED: the failed fields with their rule names, never a value (#113) */
+	/** only on VALIDATION_FAILED: the failed fields with their rule names, never a value */
 	fields?: ValidationIssue[];
-	/** only on ACCOUNT_DELETE_BLOCKED: what has to finish before the account can be deleted (#123) */
+	/** only on ACCOUNT_DELETE_BLOCKED: what has to finish before the account can be deleted */
 	reasons?: { reason: string; count: number; eventNames: string[] }[];
 }
 

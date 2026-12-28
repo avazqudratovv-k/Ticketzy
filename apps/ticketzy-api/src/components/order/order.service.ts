@@ -77,7 +77,7 @@ export class OrderService {
 		const windowError = getPurchaseWindowError(event, now);
 		if (windowError) throw new BadRequestException(windowError);
 
-		// a non-refundable event needs the buyer's explicit confirmation, checked here and not only in the UI (#129)
+		// a non-refundable event needs the buyer's explicit confirmation, checked here and not only in the UI
 		const policy = readRefundPolicy(event);
 		if (policy.policyType === RefundPolicyType.NON_REFUNDABLE && input.acknowledgeNonRefundable !== true) {
 			throw new BadRequestException(Message.NON_REFUNDABLE_ACK_REQUIRED);
@@ -188,7 +188,7 @@ export class OrderService {
 	 * FAILURE: seats or stock are released and the order is FAILED.
 	 */
 	public async payOrder(memberId: ObjectId, orderId: ObjectId, simulate: PaymentSimulation): Promise<Order> {
-		// PAYMENT_MODE=disabled turns every payment off; `simulated` is the mock below (DECISIONS #92)
+		// PAYMENT_MODE=disabled turns every payment off; `simulated` is the mock below
 		if (getPaymentMode() === 'disabled') {
 			throw new GraphQLError(Message.PAYMENTS_DISABLED, { extensions: { code: 'SERVICE_UNAVAILABLE' } });
 		}
@@ -203,7 +203,7 @@ export class OrderService {
 			await this.expireOrder(order);
 			throw new BadRequestException(Message.HOLD_EXPIRED);
 		}
-		// an order started before the event ended cannot be paid after it (#121); the batch job releases its stock
+		// an order started before the event ended cannot be paid after it; the batch job releases its stock
 		const orderEvent = await this.eventModel.findOne({ _id: order.eventId }).select('eventStatus endAt').lean().exec();
 		if (orderEvent && isEventEnded(orderEvent)) throw new BadRequestException(Message.EVENT_ENDED_NO_SALES);
 
@@ -374,7 +374,7 @@ export class OrderService {
 	}
 
 	/**
-	 * Account deletion (#123): every unpaid order of the buyer becomes CANCELLED and gives its seats or stock back. Paid orders
+	 * Account deletion: every unpaid order of the buyer becomes CANCELLED and gives its seats or stock back. Paid orders
 	 * are not touched. Each order is one conditional update (PENDING_PAYMENT only), so a payment that wins the race keeps its
 	 * order; an order that fails to release is logged and left for the expiry job, which frees it within the hold time.
 	 */
@@ -398,7 +398,7 @@ export class OrderService {
 
 	/**
 	 * The buyer's own abandoned checkouts become EXPIRED (and give their seats or stock back) when the buyer looks at their
-	 * orders, so an old PENDING_PAYMENT never shows up after its time even when the batch app is asleep (DECISIONS #102).
+	 * orders, so an old PENDING_PAYMENT never shows up after its time even when the batch app is asleep.
 	 * Same conditional update as `payOrder` uses, so repeating it is harmless; a failure here never fails the read.
 	 */
 	private async expireStaleOrdersOf(memberId: ObjectId): Promise<void> {

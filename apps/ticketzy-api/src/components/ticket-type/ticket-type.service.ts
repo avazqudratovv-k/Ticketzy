@@ -34,7 +34,7 @@ export class TicketTypeService {
 
 	/**
 	 * Gives back the stock of abandoned orders (PENDING_PAYMENT past expiresAt) without waiting for the batch app, which
-	 * may be asleep (DECISIONS #102). Idempotent, never throws: a failed sweep must not fail the read or the purchase.
+	 * may be asleep. Idempotent, never throws: a failed sweep must not fail the read or the purchase.
 	 */
 	private async sweepStaleOrders(scope: { eventId?: ObjectId; ticketTypeId?: ObjectId }): Promise<number> {
 		if (!this.orderModel) return 0;
@@ -105,7 +105,7 @@ export class TicketTypeService {
 		const event = await this.eventModel.findById(eventId).select('organizerId eventStatus endAt').lean().exec();
 		if (!event) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 		// the owner and admins read the ticket types of their event in any status; everyone else only of a public event
-		// (APPROVED, not ended, #121): an ended event answers EVENT_ENDED, a hidden one NO_DATA_FOUND
+		// (APPROVED, not ended): an ended event answers EVENT_ENDED, a hidden one NO_DATA_FOUND
 		const isStaff = authMember?.memberType === MemberType.ADMIN || (!!authMember?._id && String(authMember._id) === String(event.organizerId));
 		if (!isStaff) {
 			const state = getPublicEventState(event);

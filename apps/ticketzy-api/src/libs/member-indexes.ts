@@ -1,5 +1,5 @@
 /**
- * The unique indexes on `members` (DECISIONS #123). A deleted account keeps its email and phone, so uniqueness can no longer
+ * The unique indexes on `members`. A deleted account keeps its email and phone, so uniqueness can no longer
  * be "one member per email". Each unique index now also holds `deletedAt`: a live account has no `deletedAt` (stored as null),
  * so two live accounts with one email collide, while a deleted account (it has a `deletedAt`) never collides with a live one or
  * with another deleted one. This needs no partial filter (the operators a partial filter may use differ between MongoDB

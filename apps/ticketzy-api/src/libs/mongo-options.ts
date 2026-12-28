@@ -1,7 +1,7 @@
 import { MongooseModuleOptions } from '@nestjs/mongoose';
 
 /**
- * Connection settings for MongoDB Atlas behind a small host (DECISIONS #103). Nothing here is a secret.
+ * Connection settings for MongoDB Atlas behind a small host. Nothing here is a secret.
  * - serverSelectionTimeoutMS: how long a query waits for a reachable server before it fails with MongoServerSelectionError
  *   (default 30 s); `formatGraphQLError` turns that into SERVICE_UNAVAILABLE. connectTimeoutMS / socketTimeoutMS bound a stuck socket.
  * - MONGO_BUFFER_TIMEOUT_MS (bufferTimeoutMS): how long a command waits for the connection to come back (default 10 s) before "buffering timed out".

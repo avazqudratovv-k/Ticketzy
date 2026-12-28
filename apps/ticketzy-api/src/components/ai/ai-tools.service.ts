@@ -219,7 +219,7 @@ export class AiToolsService {
 	/**
 	 * Only the logged in caller's own tickets; no QR token is ever returned. The list is the 10 newest tickets that are not
 	 * CANCELLED (a REFUNDED one is listed with its status). `mostExpensiveTicket` is computed over ALL of the caller's
-	 * VALID and USED tickets, so "my most expensive ticket" is right even with more than 10 tickets and never picks a refunded one (#114).
+	 * VALID and USED tickets, so "my most expensive ticket" is right even with more than 10 tickets and never picks a refunded one.
 	 */
 	private async getMyTickets(authMember: Member | null): Promise<ToolOutcome> {
 		if (!authMember?._id) return this.fail(Message.AI_LOGIN_REQUIRED);

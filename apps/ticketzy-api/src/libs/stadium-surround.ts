@@ -1,5 +1,5 @@
 /**
- * Room around the pitch (DECISIONS #138): the frontend draws a run-off, advertising boards and dugouts between the pitch and
+ * Room around the pitch: the frontend draws a run-off, advertising boards and dugouts between the pitch and
  * the first stand, so every section of a PITCH venue keeps its plate (seat block + 6 units, the plate the layout editor draws)
  * at least 16 units from the pitch. `planStadiumSurround` is the rule applied to a stored layout: it moves sections that are too
  * close outward by the least whole number of units, and only x / y change (size, rotation, rows, seats and keys stay).
@@ -12,7 +12,7 @@ import { VenueLayoutSection } from './venue-layout';
 export const SECTION_PLATE = 6;
 /** least distance between the plate of a section and the pitch */
 export const PITCH_CLEARANCE = 16;
-/** least distance between two seat blocks (DECISIONS #134) */
+/** least distance between two seat blocks */
 export const SECTION_GAP = 12;
 
 const SPACING_UNITS: Record<string, number> = { [SectionSpacing.COMPACT]: 13, [SectionSpacing.NORMAL]: 16, [SectionSpacing.WIDE]: 21 };

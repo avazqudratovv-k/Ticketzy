@@ -23,7 +23,7 @@ export interface ValidationIssue {
 	rules: string[];
 }
 
-/** a request that failed input validation; `formatGraphQLError` adds the `fields` list to the answer (#113) */
+/** a request that failed input validation; `formatGraphQLError` adds the `fields` list to the answer */
 export class ValidationFailedException extends CodedException {
 	constructor(
 		message: string,
@@ -33,7 +33,7 @@ export class ValidationFailedException extends CodedException {
 	}
 }
 
-/** a blocked account deletion; `reasons` is the list of what has to finish first (event titles of the organizer's own events) (#123) */
+/** a blocked account deletion; `reasons` is the list of what has to finish first (event titles of the organizer's own events) */
 export class AccountDeletionBlockedException extends CodedException {
 	constructor(
 		message: string,

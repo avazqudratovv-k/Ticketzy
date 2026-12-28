@@ -1,5 +1,5 @@
 /**
- * One-off (DECISIONS #138): moves the sections of PITCH venues outward so the plate of each keeps PITCH_CLEARANCE from the pitch
+ * One-off: moves the sections of PITCH venues outward so the plate of each keeps PITCH_CLEARANCE from the pitch
  * (rule and planner in libs/stadium-surround.ts). It writes only `venueLayout.sections.<i>.x` and `.y`; keys, rows, seats per row,
  * rotation, spacing, level and tier stay, so no EventSeat, order or ticket is touched (they hold sectionKey / row / number and
  * seat ids, never a position). Each write is conditional on the old x / y, so a venue edited meanwhile is skipped, not overwritten.
@@ -39,7 +39,7 @@ export const runStadiumSurroundMigration = async (venues: StadiumVenueCollection
 	let updated = 0;
 	for (const doc of docs) {
 		const sections: VenueLayoutSection[] = doc.venueLayout.sections;
-		// a stored PITCH is always read as the fixed one (DECISIONS #127)
+		// a stored PITCH is always read as the fixed one
 		const plan = planStadiumSurround(sections, { ...FIXED_PITCH });
 		if (!plan.moves.length && !plan.problems.length) continue;
 		const report: VenueSurroundReport = { id: String(doc._id), name: doc.venueName, moves: plan.moves, problems: plan.problems };

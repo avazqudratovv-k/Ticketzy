@@ -1,5 +1,5 @@
 /**
- * Who may refund a demo order (DECISIONS #109). A buyer is bound to the real refund deadline (the day before the event, venue
+ * Who may refund a demo order. A buyer is bound to the real refund deadline (the day before the event, venue
  * time zone, `libs/refund-policy.ts`); the check is never weakened for the seed. An event that starts tomorrow is past that
  * deadline from midnight of the venue's time zone, so a refund the plan gives to the buyer is then done through the real admin
  * refund (`refundOrderByAdmin`), which the policy allows after the deadline and which writes its audit entry.
@@ -9,7 +9,7 @@ import { RefundPolicyType } from './enums/event.enum';
 
 export type RefundRoute = 'buyer' | 'admin';
 
-/** why a refund the plan gives to a buyer goes through an admin: the deadline of the policy passed, or the event is non-refundable (#129) */
+/** why a refund the plan gives to a buyer goes through an admin: the deadline of the policy passed, or the event is non-refundable */
 export type RefundRouteReason = 'deadline' | 'policy';
 
 /** a refund takes a moment and a seed run is long: the buyer route is used only with this much time to spare */

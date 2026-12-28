@@ -9,7 +9,7 @@ const QUARTER_HOUR = 15 * MINUTE;
 const HOUR = 60 * MINUTE;
 
 export const CHECK_IN_CODE_PER_MINUTE = 60;
-/** emails to one address per purpose, emails started from one IP, and link redemptions from one IP (#135): fixed numbers, not tuning knobs */
+/** emails to one address per purpose, emails started from one IP, and link redemptions from one IP: fixed numbers, not tuning knobs */
 export const MAIL_PER_EMAIL_PER_HOUR = 3;
 export const MAIL_PER_IP_PER_HOUR = 10;
 export const EMAIL_TOKEN_PER_IP_PER_15_MIN = 20;
@@ -52,11 +52,11 @@ export class RateLimits {
 			loginEmail: new RateLimiter(config.loginPer15Min * 2, QUARTER_HOUR),
 			signup: new RateLimiter(config.signupPerHour, HOUR),
 			password: new RateLimiter(config.passwordPer15Min, QUARTER_HOUR),
-			// ticket code check-ins and previews per organizer: a fixed number, a guessing guard rather than a tuning knob (#116)
+			// ticket code check-ins and previews per organizer: a fixed number, a guessing guard rather than a tuning knob
 			checkInCode: new RateLimiter(CHECK_IN_CODE_PER_MINUTE, MINUTE),
-			// account deletion counts like a password change (#123): same number, its own bucket
+			// account deletion counts like a password change: same number, its own bucket
 			accountDelete: new RateLimiter(config.passwordPer15Min, QUARTER_HOUR),
-			// emailed links (#135): per address and purpose, per IP, and per IP for redeeming a link
+			// emailed links: per address and purpose, per IP, and per IP for redeeming a link
 			mailEmail: new RateLimiter(MAIL_PER_EMAIL_PER_HOUR, HOUR),
 			mailIp: new RateLimiter(MAIL_PER_IP_PER_HOUR, HOUR),
 			emailToken: new RateLimiter(EMAIL_TOKEN_PER_IP_PER_15_MIN, QUARTER_HOUR),
@@ -126,7 +126,7 @@ export const enforcePasswordLimit = (req: any, actorId: unknown, limits: RateLim
 	limits.enforce('password', `ip:${getClientIp(req)}`);
 };
 
-/** deleting an account: per acting member and per IP, the same numbers as a password change (#123) */
+/** deleting an account: per acting member and per IP, the same numbers as a password change */
 export const enforceAccountDeleteLimit = (req: any, actorId: unknown, limits: RateLimits = getRateLimits()): void => {
 	limits.enforce('accountDelete', `member:${String(actorId)}`);
 	limits.enforce('accountDelete', `ip:${getClientIp(req)}`);
@@ -137,7 +137,7 @@ export const enforceCheckInCodeLimit = (actorId: unknown, limits: RateLimits = g
 	limits.enforce('checkInCode', `member:${String(actorId)}`);
 
 /**
- * Before an email with a link is started (#135): 3 per address and purpose per hour, 10 per IP per hour. The key is the
+ * Before an email with a link is started: 3 per address and purpose per hour, 10 per IP per hour. The key is the
  * submitted address, whether or not an account uses it, so a refusal tells nothing about accounts.
  */
 export const enforceMailLimit = (req: any, purpose: string, email: unknown, limits: RateLimits = getRateLimits()): void => {

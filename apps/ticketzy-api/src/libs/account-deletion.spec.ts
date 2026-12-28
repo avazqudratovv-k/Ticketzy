@@ -13,7 +13,7 @@ import MemberSchema from './schemas/Member.model';
 const DAY = 24 * 3600 * 1000;
 const exec = (value: any) => ({ exec: jest.fn().mockResolvedValue(value) });
 
-describe('account deletion helpers (DECISIONS #123)', () => {
+describe('account deletion helpers', () => {
 	it('the email waits 30 days after deletion', () => {
 		const deletedAt = new Date('2026-03-01T10:00:00Z');
 		expect(EMAIL_REUSE_DAYS).toBe(30);
@@ -51,7 +51,7 @@ describe('account deletion helpers (DECISIONS #123)', () => {
 	});
 });
 
-describe('public views of a deleted member (DECISIONS #123)', () => {
+describe('public views of a deleted member', () => {
 	it('getComments keeps the comment and shows its author as "Deleted user"', async () => {
 		const commentModel: any = {
 			aggregate: jest.fn().mockReturnValue(
@@ -144,7 +144,7 @@ describe('PayoutService.getOpenPayoutsOf (account deletion check)', () => {
 	});
 });
 
-describe('Member schema indexes (DECISIONS #123)', () => {
+describe('Member schema indexes', () => {
 	const indexes = MemberSchema.indexes();
 
 	it('has no plain unique index on memberEmail or memberPhone any more, and a unique one on the field plus deletedAt', () => {

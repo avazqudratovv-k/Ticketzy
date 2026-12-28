@@ -4,7 +4,7 @@ import { ValidationFailedException, ValidationIssue } from './coded-exception';
 import { Message } from './enums/common.enum';
 import { mapValidationMessage } from './error-mapping';
 
-/** nested inputs give a dotted path (`search.limit`); only property names and rule names are kept, never `value` (#113) */
+/** nested inputs give a dotted path (`search.limit`); only property names and rule names are kept, never `value` */
 export const flattenValidationErrors = (errors: ValidationError[], parent = ''): ValidationIssue[] =>
 	errors.flatMap((error) => {
 		const field = parent ? `${parent}.${error.property}` : error.property;
@@ -12,7 +12,7 @@ export const flattenValidationErrors = (errors: ValidationError[], parent = ''):
 		return [...own, ...flattenValidationErrors(error.children ?? [], field)];
 	});
 
-/** every constraint text (they name the property and a limit, no value), only to keep the page and limit sentences of #101 */
+/** every constraint text (they name the property and a limit, no value), only to keep the page and limit sentences */
 const constraintTexts = (errors: ValidationError[]): string[] =>
 	errors.flatMap((error) => [...Object.values(error.constraints ?? {}), ...constraintTexts(error.children ?? [])]);
 

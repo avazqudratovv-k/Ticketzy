@@ -105,7 +105,7 @@ describe('OrganizerService status transitions', () => {
 		});
 	});
 
-	describe('verify needs a verified email address (DECISIONS #135)', () => {
+	describe('verify needs a verified email address', () => {
 		it('refuses an organizer whose email is not verified with EMAIL_NOT_VERIFIED and changes nothing', async () => {
 			delete members[0].emailVerifiedAt;
 
@@ -146,7 +146,7 @@ describe('OrganizerService status transitions', () => {
 		await service.verifyOrganizerByAdmin(ADMIN as any, ORG as any);
 
 		const [filter] = model.findOneAndUpdate.mock.calls[0];
-		// approving also needs a verified email address, in the same condition (#135)
+		// approving also needs a verified email address, in the same condition
 		expect(filter).toEqual({ _id: ORG, memberType: MemberType.ORGANIZER, memberStatus: { $in: [MemberStatus.PENDING] }, emailVerifiedAt: { $ne: null } });
 	});
 
@@ -417,7 +417,7 @@ describe('OrganizerService.getOrganizersByAdmin', () => {
 	});
 });
 
-describe('OrganizerService approval celebration flag (DECISIONS #120)', () => {
+describe('OrganizerService approval celebration flag', () => {
 	let members: any[];
 	let model: any;
 	let service: OrganizerService;

@@ -7,7 +7,7 @@ import { T } from './types/common';
 
 /** the organizer is paid this many days after the event ends */
 export const PAYOUT_DELAY_DAYS = 3;
-/** same default as the refund deadline (decision #55) */
+/** same default as the refund deadline */
 export const PAYOUT_DEFAULT_TIMEZONE = 'Asia/Seoul';
 /** events that can have a payout: a DRAFT, PENDING or REJECTED event was never on sale */
 export const payoutEventStatuses = [EventStatus.APPROVED, EventStatus.ENDED, EventStatus.CANCELLED];
@@ -54,7 +54,7 @@ export interface PayoutPipelineOptions {
 	page?: { skip: number; limit: number };
 	/** attach organizerNick and organizerEmail to the rows of the page (admin) */
 	withOrganizer?: boolean;
-	/** only events the "payout is due" job has not claimed yet (`payoutDueNotifiedAt` missing), see #119 */
+	/** only events the "payout is due" job has not claimed yet (`payoutDueNotifiedAt` missing) */
 	notNotifiedOnly?: boolean;
 }
 

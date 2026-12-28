@@ -15,7 +15,7 @@ import { AuthService } from '../auth/auth.service';
 import { EmailTokenService, invalidTokenError } from '../mail/email-token.service';
 import { MailService } from '../mail/mail.service';
 
-/** a request for a reset link always takes at least this long, found account or not, so the time tells nothing (#135) */
+/** a request for a reset link always takes at least this long, found account or not, so the time tells nothing */
 export const PASSWORD_RESET_MIN_MS = 300;
 
 interface Recipient {
@@ -28,7 +28,7 @@ interface Recipient {
 const normalizeEmail = (email: unknown): string => String(email ?? '').trim().toLowerCase();
 
 /**
- * Email verification, email change and password reset by one-time emailed links (DECISIONS #135). Tokens come from
+ * Email verification, email change and password reset by one-time emailed links. Tokens come from
  * EmailTokenService (hash stored, single use), mail goes through MailService (never throws). Audit entries hold the purpose
  * and ids only: never a token, a link, an address or a password.
  */

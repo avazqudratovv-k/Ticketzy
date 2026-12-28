@@ -6,11 +6,11 @@ import { Message } from './enums/common.enum';
 import { MemberStatus } from './enums/member.enum';
 
 /**
- * Accounts that deleted themselves keep their email (DECISIONS #123). A live account with the email is the usual
+ * Accounts that deleted themselves keep their email. A live account with the email is the usual
  * "already used" answer; if only deleted accounts have it, the newest one decides: before its `emailReusableAt` the
  * address is refused with EMAIL_RECENTLY_DELETED (no date in the text), after it the email is free again and the deleted
  * account is returned so a new account can be tagged. The unique index still decides a race between two requests.
- * Used by sign-up and by the email change (#135).
+ * Used by sign-up and by the email change.
  */
 export const findReusableEmailHolder = async (memberModel: Model<any>, memberEmail: string): Promise<{ _id: ObjectId } | null> => {
 	const holders: any[] = await memberModel

@@ -17,7 +17,7 @@ const input = (layout: any, over: any = {}): any => ({
 	...over,
 });
 
-describe('VenueService focal area and level (DECISIONS #127, #128)', () => {
+describe('VenueService focal area and level', () => {
 	let venueModel: any;
 	let service: VenueService;
 	let stored: any;

@@ -389,7 +389,7 @@ describe('order planners', () => {
 	});
 });
 
-describe('demo venues from templates and the refund policy mix (DECISIONS #128 to #131)', () => {
+describe('demo venues from templates and the refund policy mix', () => {
 	it('builds thirteen of the seventeen venues from the four templates, every template at least once, and gives every venue a stage or pitch', () => {
 		const used = new Set(DEMO_VENUES.map((venue) => venue.template).filter(Boolean));
 		expect([...used].sort()).toEqual(['ARENA', 'COMEDY_CLUB', 'CONCERT_HALL', 'FOOTBALL_STADIUM']);
@@ -427,7 +427,7 @@ describe('demo venues from templates and the refund policy mix (DECISIONS #128 t
 	});
 });
 
-describe('demo organizer logos (DECISIONS #131)', () => {
+describe('demo organizer logos', () => {
 	const logoDir = join(__dirname, '../../../../', DEMO_LOGO_DIR);
 
 	it('has a committed SVG for every organizer, byte for byte what the generator produces', () => {

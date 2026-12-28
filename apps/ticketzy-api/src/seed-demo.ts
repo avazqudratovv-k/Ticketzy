@@ -1,11 +1,11 @@
 /**
  * npm run seed:demo
- * Fills a database with realistic demo data (DECISIONS #108). Refuses to run unless DEMO_SEED_CONFIRM names the database
+ * Fills a database with realistic demo data. Refuses to run unless DEMO_SEED_CONFIRM names the database
  * variable in use, refuses production without ALLOW_DEMO_SEED=true, and refuses a database that holds data it did not create
  * unless DEMO_SEED_ALLOW_NON_DEMO_DB=true. An earlier demo run is removed first (only what the manifest tracks).
  * Needs an existing admin (`npm run seed`) and four passwords from the environment. Prints counts only.
  *
- * Before it removes anything it counts the records of OTHER accounts that point at demo data (DECISIONS #132). `-- --dry-run` prints
+ * Before it removes anything it counts the records of OTHER accounts that point at demo data. `-- --dry-run` prints
  * those counts per collection and changes nothing. A real run stops with an error while the count is not 0, unless
  * DEMO_SEED_KEEP_LINKED=true: then the linked demo events, venues and organizers are kept and the rest is reset and seeded again.
  */
@@ -38,7 +38,7 @@ async function seedDemo(): Promise<void> {
 	try {
 		const models = getDemoModels(app);
 		assertNoForeignData(await countForeignData(models), process.env, 'seed');
-		// records of other accounts that point at demo data: report (dry run), stop, or keep the linked demo records (#132)
+		// records of other accounts that point at demo data: report (dry run), stop, or keep the linked demo records
 		const gate = await runDemoLinkGate(models, process.env, 'seed', dryRun);
 		if (gate.stop) return;
 

@@ -122,7 +122,7 @@ describe('SocketGateway', () => {
 		expect(client.close).toHaveBeenCalledWith(4401, expect.any(String));
 	});
 
-	it('closes a socket that authenticated before a password reset on its next action (DECISIONS #135)', async () => {
+	it('closes a socket that authenticated before a password reset on its next action', async () => {
 		const ctx = build();
 		const { client, who } = await authenticated(ctx);
 		ctx.authService.loadMember.mockResolvedValue({ ...who, tokenVersion: 1 });

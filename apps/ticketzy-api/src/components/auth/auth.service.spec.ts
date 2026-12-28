@@ -87,7 +87,7 @@ describe('AuthService', () => {
 		expect(() => service.getBearerToken({ headers: { authorization: 'Basic abc' } })).toThrow(Message.NOT_AUTHENTICATED);
 	});
 
-	describe('sessions after a password reset (DECISIONS #135)', () => {
+	describe('sessions after a password reset', () => {
 		const made = async (tokenVersion?: number) => service.createToken({ _id: memberId as any, memberType: MemberType.USER, tokenVersion });
 		const stored = (tokenVersion?: number) =>
 			memberModel.findById.mockReturnValue(query({ _id: memberId, memberType: MemberType.USER, memberStatus: MemberStatus.ACTIVE, ...(tokenVersion === undefined ? {} : { tokenVersion }) }));

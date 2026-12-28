@@ -55,7 +55,7 @@ const world = () => {
 	m.comment.docs.push({ _id: id(), memberId: buyer._id, commentRefId: event._id }, { _id: id(), memberId: realBuyer._id, commentRefId: realEvent._id });
 	m.like.docs.push({ _id: id(), memberId: buyer._id, likeRefId: event._id }, { _id: id(), memberId: realBuyer._id, likeRefId: realEvent._id });
 	m.view.docs.push({ _id: id(), memberId: buyer._id, viewRefId: organizer._id }, { _id: id(), memberId: realBuyer._id, viewRefId: realOrganizer._id });
-	// follows are gone from the API (#122) but an earlier seed may have created some: reset still removes them through the manifest
+	// follows are gone from the API but an earlier seed may have created some: reset still removes them through the manifest
 	m.follow.docs.push({ _id: id(), followerId: buyer._id, followingId: organizer._id }, { _id: id(), followerId: realBuyer._id, followingId: realOrganizer._id });
 	return { m, admin, demoAdmin, organizer, buyer, impostor, realOrganizer, realBuyer, venue, event, realEvent, order, realOrder };
 };
@@ -122,7 +122,7 @@ describe('demo reset', () => {
 		expect(ids(m.venue)).toContain(String(venue._id));
 	});
 
-	it('keeps an event that another account commented on or liked (#132), with its organizer, instead of leaving the records dangling', async () => {
+	it('keeps an event that another account commented on or liked, with its organizer, instead of leaving the records dangling', async () => {
 		const { m, event, organizer, realBuyer } = world();
 		m.comment.docs.push({ _id: id(), memberId: realBuyer._id, commentRefId: event._id });
 		m.like.docs.push({ _id: id(), memberId: realBuyer._id, likeRefId: event._id });
@@ -154,7 +154,7 @@ describe('demo database check', () => {
 	});
 });
 
-describe('kept organizers after a reset (DECISIONS #132)', () => {
+describe('kept organizers after a reset', () => {
 	it('recounts memberEvents and completedEvents from the events that really exist, and leaves a right counter alone', async () => {
 		const { m, organizer, event } = world();
 		Object.assign(m.member.docs.find((doc) => String(doc._id) === String(organizer._id)), { memberEvents: 88, completedEvents: 63 });

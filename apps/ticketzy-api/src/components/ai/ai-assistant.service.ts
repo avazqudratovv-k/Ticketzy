@@ -64,7 +64,7 @@ export class AiAssistantService {
 		const messages: AiMessage[] = [...sanitizeHistory(input.history), { role: 'user', text: message }];
 		const system = buildAssistantSystemPrompt(input.locale ?? EventLocale.EN);
 		const events = new Map<string, Event>();
-		// one budget for every model call of this question (#114): a tool round trip cannot add up to minutes
+		// one budget for every model call of this question: a tool round trip cannot add up to minutes
 		const deadlineAt = Date.now() + AI_MAX_WAIT_MS;
 
 		let toolRounds = 0;

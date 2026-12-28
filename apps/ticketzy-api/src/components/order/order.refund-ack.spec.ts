@@ -14,7 +14,7 @@ const E = oid();
 const A = oid();
 const day = 86400000;
 
-/** DECISIONS #129: the server refuses an order for a non-refundable event unless the buyer confirmed it */
+/** the server refuses an order for a non-refundable event unless the buyer confirmed it */
 describe('OrderService.createCheckout: non-refundable acknowledgement', () => {
 	let events: FakeModel;
 	let orders: FakeModel;

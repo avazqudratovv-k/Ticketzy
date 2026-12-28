@@ -79,7 +79,7 @@ export const saveVerifiedImage = async (stream: Readable, target: string): Promi
 };
 
 /**
- * All or nothing (#117): every file is verified and stored; if any one fails, the files this call already wrote are
+ * All or nothing: every file is verified and stored; if any one fails, the files this call already wrote are
  * removed and the first failure is thrown, so a rejected request leaves no orphan on disk. Order is kept.
  */
 export const saveVerifiedImages = async (

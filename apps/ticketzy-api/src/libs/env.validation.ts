@@ -23,7 +23,7 @@ export type PaymentMode = 'simulated' | 'disabled';
 const PAYMENT_MODES: PaymentMode[] = ['simulated', 'disabled'];
 
 /**
- * PAYMENT_MODE decides what `payOrder` does (DECISIONS #92): `simulated` is the mock provider (the buyer picks the
+ * PAYMENT_MODE decides what `payOrder` does: `simulated` is the mock provider (the buyer picks the
  * result), `disabled` refuses every payment. Outside production an unset value means `simulated`; in production there
  * is no default, so a deployment cannot go live with fake payments by forgetting a variable.
  */
@@ -78,7 +78,7 @@ const PROVIDER_ENV: Record<AiProviderName, { key: string; model: string; default
 };
 
 /**
- * GEMINI_FALLBACK_MODELS: comma separated, tried in this order after the main model (#115). Empty items are ignored, names
+ * GEMINI_FALLBACK_MODELS: comma separated, tried in this order after the main model. Empty items are ignored, names
  * equal to the main model or repeated are dropped, more than 3 names is an error (names only, no network call). When the list
  * is empty the deprecated single GEMINI_FALLBACK_MODEL is used as a one item list; when both are set the list wins.
  */
@@ -260,7 +260,7 @@ export interface MailConfig {
 const MAIL_FROM_PATTERN = /^(?:[^<>@\r\n]{1,80}<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/;
 
 /**
- * RESEND_API_KEY, MAIL_FROM and SITE_URL (DECISIONS #135). In production all three are required (the API refuses to start
+ * RESEND_API_KEY, MAIL_FROM and SITE_URL. In production all three are required (the API refuses to start
  * without them, names only). Outside production the key may be empty: mail is then not sent and the link is logged. A key
  * without MAIL_FROM is always an error. SITE_URL must be an http(s) URL without a path; https in production. Outside
  * production it falls back to the first CORS origin, then to http://localhost:3000. Errors never contain a value.
@@ -321,7 +321,7 @@ export const validateEnv =
 		const mongoKey = getMongoUriKey(config.NODE_ENV);
 		const missing = [mongoKey, ...required].filter((key) => !String(config[key] ?? '').trim());
 		if (options.web && isProduction && !String(config.CORS_ORIGINS ?? config.CLIENT_URL ?? '').trim()) missing.push('CORS_ORIGINS');
-		// the email links (#135): all three are needed in production, listed together with the other missing names
+		// the email links: all three are needed in production, listed together with the other missing names
 		if (options.web && isProduction) missing.push(...['RESEND_API_KEY', 'MAIL_FROM', 'SITE_URL'].filter((name) => !String(config[name] ?? '').trim()));
 		if (missing.length) problems.push(`Missing required environment variables: ${missing.join(', ')}`);
 

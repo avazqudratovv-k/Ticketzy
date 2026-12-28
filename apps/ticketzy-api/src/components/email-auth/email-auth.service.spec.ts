@@ -41,7 +41,7 @@ const build = (members: any[] = [member()]) => {
 	return { memberModel, tokenModel, mail, auditLogService, emailTokens, service };
 };
 
-describe('EmailAuthService (DECISIONS #135)', () => {
+describe('EmailAuthService', () => {
 	beforeAll(() => {
 		process.env.SITE_URL = 'https://shop.example';
 	});

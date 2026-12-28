@@ -83,7 +83,7 @@ describe('ViewService.recordView', () => {
 	});
 });
 
-describe('ViewService.getVisitedEvents liked flag (#122)', () => {
+describe('ViewService.getVisitedEvents liked flag', () => {
 	it('looks up the caller\'s like of each visited event and puts it on the event', async () => {
 		const visitedEvent = { _id: 'e1', eventLikes: 2 };
 		const meLiked = [{ memberId: 'm1', likeRefId: 'e1', myFavorite: true }];

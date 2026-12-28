@@ -5,14 +5,14 @@ import { DEMO_EMAIL_PATTERN } from './demo-guards';
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
-/** how long a link works, by purpose (DECISIONS #135) */
+/** how long a link works, by purpose */
 export const EMAIL_TOKEN_TTL_MS: Record<EmailTokenPurpose, number> = {
 	[EmailTokenPurpose.VERIFY_EMAIL]: 24 * HOUR,
 	[EmailTokenPurpose.CHANGE_EMAIL]: 24 * HOUR,
 	[EmailTokenPurpose.RESET_PASSWORD]: 30 * MINUTE,
 };
 
-/** the front end routes the links open; the token is the only query parameter (DECISIONS #135) */
+/** the front end routes the links open; the token is the only query parameter */
 export const EMAIL_LINK_PATH: Record<EmailTokenPurpose, string> = {
 	[EmailTokenPurpose.VERIFY_EMAIL]: '/verify-email',
 	[EmailTokenPurpose.CHANGE_EMAIL]: '/verify-email',

@@ -25,7 +25,7 @@ describe('SEAT_HOLD_SECONDS', () => {
 	});
 });
 
-describe('GEMINI_FALLBACK_MODELS (#115)', () => {
+describe('GEMINI_FALLBACK_MODELS', () => {
 	const gem = (extra: Record<string, string>) => getAiConfig({ AI_PROVIDER: 'gemini', GEMINI_MODEL: 'a', ...extra }).fallbackModels;
 	it('reads a comma separated list in order, trimmed, without empty items, repeats or the main model', () => {
 		expect(gem({ GEMINI_FALLBACK_MODELS: ' b , c,d ' })).toEqual(['b', 'c', 'd']);

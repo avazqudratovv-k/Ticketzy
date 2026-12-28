@@ -130,7 +130,7 @@ describe('general per-IP middleware', () => {
 	});
 });
 
-describe('email link limits (DECISIONS #135)', () => {
+describe('email link limits', () => {
 
 	it('allows 3 emails per address and purpose per hour, then answers RATE_LIMITED with a retry hint', () => {
 		const l = limits();

@@ -2,7 +2,7 @@
  * npm run migrate:email-verified            (dry run: counts the members, changes nothing)
  * npm run migrate:email-verified -- --apply (marks every member without emailVerifiedAt as verified)
  *
- * One-off (DECISIONS #135): run it once, right after the deploy that adds email verification and BEFORE new sign-ups
+ * One-off: run it once, right after the deploy that adds email verification and BEFORE new sign-ups
  * matter, so existing and demo members are not locked out of buying. With --apply it needs
  * EMAIL_VERIFIED_MIGRATION_CONFIRM set to the NAME of the Mongo variable it will use (MONGO_DEV or MONGO_PROD).
  * Prints counts and variable names only, never a URI. Never run it against a real database without the owner.

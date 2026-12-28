@@ -14,7 +14,7 @@ const VenueSectionSchema = new Schema(
 		rotation: { type: Number, default: 0 },
 		spacing: { type: String, enum: SectionSpacing, default: SectionSpacing.NORMAL },
 		tierKey: { type: String },
-		/** 0 floor, 1 lower tier, 2 upper tier; missing on old sections means 0 (DECISIONS #128) */
+		/** 0 floor, 1 lower tier, 2 upper tier; missing on old sections means 0 */
 		level: { type: Number, min: 0, max: 2, default: 0 },
 	},
 	{ _id: false },

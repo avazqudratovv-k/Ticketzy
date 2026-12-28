@@ -3,7 +3,7 @@ import { LikeGroup } from '../../libs/enums/like.enum';
 
 const exec = (value: any) => ({ exec: jest.fn().mockResolvedValue(value) });
 
-describe('LikeService favorites (#122)', () => {
+describe('LikeService favorites', () => {
 	it('puts the caller\'s liked flag on every favorite event, so the heart is red after a reload', async () => {
 		const likeModel: any = { aggregate: jest.fn().mockReturnValue(exec([{ list: [], metaCounter: [] }])) };
 		const service = new LikeService(likeModel);

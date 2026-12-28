@@ -32,7 +32,7 @@ const MemberSchema = new Schema(
 			default: MemberAuthType.EMAIL,
 		},
 
-		// unique among live accounts only: see the compound index below (DECISIONS #123)
+		// unique among live accounts only: see the compound index below
 		memberEmail: {
 			type: String,
 			required: true,
@@ -41,12 +41,12 @@ const MemberSchema = new Schema(
 			match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
 		},
 
-		/** missing until the owner opens the emailed link; the migration sets it for old accounts (DECISIONS #135) */
+		/** missing until the owner opens the emailed link; the migration sets it for old accounts */
 		emailVerifiedAt: {
 			type: Date,
 		},
 
-		/** compared with the `tv` of every token: a password reset raises it and so ends the old sessions (DECISIONS #135) */
+		/** compared with the `tv` of every token: a password reset raises it and so ends the old sessions */
 		tokenVersion: {
 			type: Number,
 			default: 0,
@@ -127,7 +127,7 @@ const MemberSchema = new Schema(
 
 		/**
 		 * true from the moment an admin approves the organizer (PENDING or REJECTED to ACTIVE) until the organizer marks the
-		 * celebration as seen; missing or false for every other account (DECISIONS #120). Read only by the member themselves.
+		 * celebration as seen; missing or false for every other account. Read only by the member themselves.
 		 */
 		approvalCelebrationPending: {
 			type: Boolean,
@@ -149,7 +149,7 @@ const MemberSchema = new Schema(
 			default: 0,
 		},
 
-		/** set when the owner deletes the account (DECISIONS #123); a live account has none. Admin-only tag. */
+		/** set when the owner deletes the account; a live account has none. Admin-only tag. */
 		deletedAt: {
 			type: Date,
 		},
@@ -172,7 +172,7 @@ const MemberSchema = new Schema(
 	{ timestamps: true, collection: 'members' },
 );
 
-// one live member per email and per phone; deleted accounts keep theirs (DECISIONS #123, libs/member-indexes.ts)
+// one live member per email and per phone; deleted accounts keep theirs (libs/member-indexes.ts)
 MemberSchema.index(MEMBER_EMAIL_INDEX.key, { name: MEMBER_EMAIL_INDEX.name, unique: true });
 MemberSchema.index(MEMBER_PHONE_INDEX.key, { name: MEMBER_PHONE_INDEX.name, unique: true, sparse: true });
 

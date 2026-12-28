@@ -4,7 +4,7 @@ import { MemberResolver } from './member.resolver';
 import { Member } from '../../libs/dto/member/member';
 import { MemberType } from '../../libs/enums/member.enum';
 
-/** Which `Member` fields an anonymous visitor may read (DECISIONS #90). A new `@Field` must be added to one list. */
+/** Which `Member` fields an anonymous visitor may read. A new `@Field` must be added to one list. */
 const PUBLIC_FIELDS = [
 	'_id',
 	'memberType',
@@ -27,9 +27,9 @@ const PUBLIC_FIELDS = [
 const ORGANIZER_PUBLIC_FIELDS = ['memberFullName', 'memberAddress'];
 /** the member themselves and admins only */
 const PRIVATE_FIELDS = ['memberEmail', 'memberPhone', 'memberWarnings', 'memberBlocks', 'rejectReason', 'commissionOverride', 'emailVerified', 'memberLang'];
-/** admins only: not even the member themselves (DECISIONS #123, #90) */
+/** admins only: not even the member themselves */
 const ADMIN_ONLY_FIELDS = ['deletedAt', 'emailReusableAt', 'previousAccountId', 'reusedByMemberId'];
-/** the member themselves only: admins get null too (DECISIONS #120) */
+/** the member themselves only: admins get null too */
 const SELF_ONLY_FIELDS = ['approvalCelebrationPending'];
 /** returned only by login and signup, which authenticate the caller by password */
 const TOKEN_FIELDS = ['accessToken'];

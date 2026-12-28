@@ -1,7 +1,7 @@
 import { Message } from './enums/common.enum';
 import { RefundPolicyType } from './enums/event.enum';
 
-/** the policy of an event, or the snapshot on an order (DECISIONS #129). `daysBefore` is 0 for NON_REFUNDABLE (not applicable) */
+/** the policy of an event, or the snapshot on an order. `daysBefore` is 0 for NON_REFUNDABLE (not applicable) */
 export interface RefundPolicy {
 	policyType: RefundPolicyType;
 	daysBefore: number;
@@ -83,7 +83,7 @@ export const getRefundDeadline = (startAt: Date | string, venueTimezone: string,
 export const isBeforeRefundDeadline = (startAt: Date | string, venueTimezone: string, now: Date = new Date(), daysBefore: number = DEFAULT_REFUND_DAYS): boolean =>
 	now.getTime() <= getRefundDeadline(startAt, venueTimezone, daysBefore).getTime();
 
-/** the refund rules in plain words, for the AI assistant; keep it in line with RefundService.assess and getRefundDeadline (#129) */
+/** the refund rules in plain words, for the AI assistant; keep it in line with RefundService.assess and getRefundDeadline */
 export const getRefundPolicyText = (event?: { startAt: Date | string; venueTimezone: string; refundPolicy?: Partial<RefundPolicy> | null }): string => {
 	const lines = [
 		'Refunds are per order: the whole order is refunded, never a single ticket.',

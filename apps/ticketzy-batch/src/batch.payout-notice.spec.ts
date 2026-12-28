@@ -55,7 +55,7 @@ const due = (id: string, payoutDate: Date, extra: Partial<FakeEvent> = {}): Fake
 	...extra,
 });
 
-describe('BatchService.batchNotifyDuePayouts (DECISIONS #119)', () => {
+describe('BatchService.batchNotifyDuePayouts', () => {
 	it('notifies the organizer once and every admin once, with the event and the amount in the text', async () => {
 		const { service, sent } = setup([due('e1', daysAgo(1))]);
 

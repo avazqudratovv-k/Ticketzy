@@ -1,6 +1,6 @@
 # Run Ticketzy in production
 
-Target: a **Render** web service (free tier) for the API, **MongoDB Atlas** for data, a **Vercel** frontend on another origin, and an optional separate batch process. Names only: no value of any variable is written here or should be committed. Decisions behind each setting: `docs/ai/DECISIONS.md` #100 to #107.
+Target: a **Render** web service (free tier) for the API, **MongoDB Atlas** for data, a **Vercel** frontend on another origin, and an optional separate batch process. Names only: no value of any variable is written here or should be committed.
 
 ## Required environment variables (production)
 
@@ -62,10 +62,10 @@ The API refuses to start, and prints every problem at once by variable **name**,
 2. Run `npm run seed` once for the admin (`ADMIN_EMAIL`, `ADMIN_PASSWORD`).
 3. Export the settings in your shell only (not in a file): `NODE_ENV=production`, `ALLOW_DEMO_SEED=true`, `DEMO_SEED_CONFIRM=MONGO_PROD`, the four `DEMO_*_PASSWORD` values, `MONGO_PROD`, `SECRET_TOKEN`, `QR_SECRET`. The Atlas user needs `readWrite` on that database.
 4. `npm run check:demo` first (read only) to see what is there, then `npm run seed:demo`; later `npm run reset:demo`. A failing rule of the check lists the offending events (id, title, the numbers compared), never personal data.
-5. A failed seed names the scenario that failed and leaves its data; just run `npm run seed:demo` again (it removes the earlier run first). Moderation is skipped during the seed (#109).
+5. A failed seed names the scenario that failed and leaves its data; just run `npm run seed:demo` again (it removes the earlier run first). Moderation is skipped during the seed.
 6. Seeded events are in the future: run the seed again to refresh the dates. The seed sets `SEAT_HOLD_SECONDS=300` and `PAYMENT_MODE=simulated` for its own process only. Unset the variables afterwards.
 
-## Upgrading to email verification (decision #135)
+## Upgrading to email verification
 
 New sign-ups must verify their email before they can buy. Members that exist when this ships (demo members and admins included) must count as verified, or nobody could buy. Run the migration **once, right after the deploy** that adds the feature, before new people sign up:
 
@@ -76,7 +76,7 @@ EMAIL_VERIFIED_MIGRATION_CONFIRM=MONGO_PROD NODE_ENV=production npm run migrate:
 
 It sets `emailVerifiedAt` only on members that have none, so running it again changes nothing. Set `RESEND_API_KEY`, `MAIL_FROM` and `SITE_URL` first (the API refuses to start in production without them), and verify the sending domain at Resend (SPF and DKIM) or the mail will not arrive.
 
-## Room around the pitch (decision #138)
+## Room around the pitch
 
 Football stadium venues get a free band of 16 units between the pitch and every stand, for the run-off, advertising boards and dugouts. New venues from the template have it; venues stored earlier are moved by a one-off script. Run it **after** the deploy, with the owner. It touches only `x` and `y` of sections of PITCH venues (no seat, order or ticket depends on them) and prints each venue, section and old to new place.
 
@@ -87,7 +87,7 @@ STADIUM_SURROUND_MIGRATION_CONFIRM=MONGO_PROD NODE_ENV=production npm run migrat
 
 A venue marked "NEEDS A PERSON" is left untouched (exit code 1); fix its layout by hand. Running it again changes nothing.
 
-## Upgrading member indexes (account deletion, decision #124)
+## Upgrading member indexes (account deletion)
 
 A deleted account keeps its email, so the old rule "one member per email" (a unique index on `memberEmail` alone, and the same on `memberPhone`) is replaced by "one live member per email" (unique on `memberEmail` + `deletedAt`, and sparse unique on `memberPhone` + `deletedAt`). A **new** database needs nothing: the API builds the new indexes at its first start. An **existing** database (the demo database, production) still has the old indexes, and while they exist a deleted account's email cannot be used by a new account (the sign-up answers the duplicate message). The script `npm run migrate:member-indexes` swaps them:
 
@@ -135,7 +135,7 @@ If the demo data lives in `MONGO_PROD` (as in "Demo data on Atlas"), use the pro
 3. **IP allowlist**: Network Access. A Render service has no dedicated outbound IP of its own, so the usual setup is `0.0.0.0/0` (anywhere). The password is then the only protection: keep it long, give the user the least role, and never reuse it. Render also publishes shared outbound address ranges per region that you can list instead if you accept keeping them up to date (check Render's current documentation; not verified here).
 4. **URL format** (pattern, fill in your own values): `mongodb+srv://<user>:<password>@<cluster-host>/<database>?retryWrites=true&w=majority`. Set it as `MONGO_PROD`. The database name in the path decides where data lives.
 5. Create the admin once, from your own machine against the production URL: `NODE_ENV=production npm run seed` with `ADMIN_EMAIL` and `ADMIN_PASSWORD` set for that command only.
-6. Indexes are built by the API at its first start (`MONGO_AUTO_INDEX` unset). If an old database has duplicate data a unique index cannot be built: the API logs the failed index and keeps running (see "Indexes" in `docs/ai/DECISIONS.md` #107).
+6. Indexes are built by the API at its first start (`MONGO_AUTO_INDEX` unset). If an old database has duplicate data a unique index cannot be built: the API logs the failed index and keeps running.
 7. Atlas M0 clusters can be paused after a long period without use: the first boot then waits for the cluster (the API retries 5 times, about a minute in total, then exits and the host restarts it).
 
 ## CORS and the WebSocket
@@ -160,7 +160,7 @@ The batch app runs four jobs: ranks (hourly: events at 20 seconds and organizers
 
 1. **Second Render service** (a background worker or web service, start command `npm run start:prod:batch`, same `MONGO_PROD`). A free web service sleeps and then runs nothing; a paid worker runs always.
 2. **External scheduler** calling the batch web service's `GET /` every few minutes to wake it (it runs its jobs while awake).
-3. **No batch process.** Safe for correctness since #102:
+3. **No batch process.** Safe for correctness:
 
 | Job | If the batch never runs |
 |---|---|

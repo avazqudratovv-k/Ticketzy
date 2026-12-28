@@ -98,7 +98,7 @@ export const getEventSubmitError = (
 	return null;
 };
 
-/** no seat map to show (#114): the code the frontend already reads (`NO_DATA_FOUND`), as a 404 and not a server error */
+/** no seat map to show: the code the frontend already reads (`NO_DATA_FOUND`), as a 404 and not a server error */
 const noSeatMap = (): CodedException => new CodedException(Message.NO_DATA_FOUND, 'NO_DATA_FOUND', 404);
 
 @Injectable()
@@ -152,7 +152,7 @@ export class EventService {
 
 		const isAdmin = authMember?.memberType === MemberType.ADMIN;
 		const isOwner = !!memberId && String(memberId) === String(targetEvent.organizerId);
-		// public: APPROVED and not ended (the end time decides, not the batch job, #121)
+		// public: APPROVED and not ended (the end time decides, not the batch job)
 		const publicState = getPublicEventState(targetEvent);
 		const isPublic = publicState === 'PUBLIC';
 		if (!isPublic && !isOwner && !isAdmin) {
@@ -354,7 +354,7 @@ export class EventService {
 		return result;
 	}
 
-	/** the event if it is public (APPROVED, organizer ACTIVE, #28, #30), otherwise NO_DATA_FOUND, the same answer as a missing event */
+	/** the event if it is public (APPROVED, organizer ACTIVE), otherwise NO_DATA_FOUND, the same answer as a missing event */
 	public async assertPublicEvent(eventId: ObjectId): Promise<Event> {
 		const target: Event = await this.eventModel.findOne({ _id: eventId, ...publicEventFilter() }).lean().exec();
 		if (!target) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
@@ -449,7 +449,7 @@ export class EventService {
 			])
 			.exec();
 
-		// an empty list (or a page past the end) is an empty result, not an error (DECISIONS #101)
+		// an empty list (or a page past the end) is an empty result, not an error
 		const page = result[0] ?? { list: [], metaCounter: [] };
 		if (!page.list.length) return page;
 
@@ -549,7 +549,7 @@ export class EventService {
 	}
 
 	/**
-	 * "No seat map" (#114) is the expected answer for a missing, hidden, cancelled, ended or general admission event and for
+	 * "No seat map" is the expected answer for a missing, hidden, cancelled, ended or general admission event and for
 	 * a venue without a layout: a `NO_DATA_FOUND` CodedException (404, logged as a warning), never a 500.
 	 * public: APPROVED events of ACTIVE organizers; only seats that are not free are listed, and never who holds them.
 	 * A hold that has run out counts as free. A logged-in caller's own active holds carry mine and holdExpiresAt.
@@ -758,7 +758,7 @@ export class EventService {
 	}
 
 	/**
-	 * `venueId` and `seatingType` decide the seat layout (#117). Changing either is refused once the event is APPROVED, and
+	 * `venueId` and `seatingType` decide the seat layout. Changing either is refused once the event is APPROVED, and
 	 * also while EventSeat rows exist (an event that was approved, edited and then rejected keeps its seats). DRAFT,
 	 * REJECTED without seats and (not editable anyway) PENDING may change them. Sending the current value is not a change.
 	 */
@@ -771,7 +771,7 @@ export class EventService {
 		if (seat) throw new BadRequestException(Message.EVENT_LAYOUT_LOCKED);
 	}
 
-	/** the stored refund policy for a client's choice, null when none was sent; an invalid one is refused (#129) */
+	/** the stored refund policy for a client's choice, null when none was sent; an invalid one is refused */
 	private shapeRefundPolicy(input?: { policyType: RefundPolicyType; daysBefore?: number }): RefundPolicy | null {
 		if (!input) return null;
 		const error = getRefundPolicyError(input);
@@ -796,7 +796,7 @@ export class EventService {
 	/**
 	 * Two events of the same venue record must not overlap in [startAt, endAt) (compared as instants).
 	 * DRAFT, REJECTED and CANCELLED events do not block. excludeEventId keeps an event from clashing with itself.
-	 * Check then write, so two simultaneous requests could both pass (no transaction without a replica set, decision #83).
+	 * Check then write, so two simultaneous requests could both pass (no transaction without a replica set).
 	 */
 	private async assertVenueFree(venueId: ObjectId, startAt: Date, endAt: Date, excludeEventId?: ObjectId): Promise<void> {
 		if (!moment(endAt).isAfter(startAt)) return; // an empty range cannot overlap anything

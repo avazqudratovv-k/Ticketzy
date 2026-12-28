@@ -121,7 +121,7 @@ registerEnumType(SeatStatus, {
 	name: 'SeatStatus',
 });
 
-/** the one focal area of a venue layout: where the audience looks (DECISIONS #127) */
+/** the one focal area of a venue layout: where the audience looks */
 export enum FocalAreaType {
 	STAGE = 'STAGE',
 	PITCH = 'PITCH',
@@ -130,7 +130,7 @@ registerEnumType(FocalAreaType, {
 	name: 'FocalAreaType',
 });
 
-/** per event: refundable until `daysBefore` days before the event, or never (DECISIONS #129) */
+/** per event: refundable until `daysBefore` days before the event, or never */
 export enum RefundPolicyType {
 	REFUNDABLE = 'REFUNDABLE',
 	NON_REFUNDABLE = 'NON_REFUNDABLE',

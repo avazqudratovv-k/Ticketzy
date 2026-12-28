@@ -105,7 +105,7 @@ export class Member {
 	@Field(() => Int, { nullable: true })
 	memberBlocks?: number;
 
-	/** admins only (DECISIONS #123, #90), see MemberResolver */
+	/** admins only, see MemberResolver */
 	@Field(() => Date, { nullable: true })
 	deletedAt?: Date;
 
@@ -121,7 +121,7 @@ export class Member {
 	@Field(() => String, { nullable: true })
 	reusedByMemberId?: ObjectId;
 
-	/** the member themselves only, not even admins (DECISIONS #120); null for everyone else, see MemberResolver */
+	/** the member themselves only, not even admins; null for everyone else, see MemberResolver */
 	@Field(() => Boolean, { nullable: true })
 	approvalCelebrationPending?: boolean;
 

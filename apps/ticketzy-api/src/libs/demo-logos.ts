@@ -1,5 +1,5 @@
 /**
- * Organizer logos for the demo data (DECISIONS #131): simple SVG monograms, generated here and committed in
+ * Organizer logos for the demo data: simple SVG monograms, generated here and committed in
  * `demo-images/logos/`. Nothing is downloaded and no brand is imitated: a rounded square, a color and one or two Latin initials
  * taken from the organizer's nick. The stored value is the relative path `demo-images/logos/<key>.svg`, the form the frontend
  * already turns into the API address.

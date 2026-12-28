@@ -271,7 +271,7 @@ describe('EventService', () => {
 		});
 	});
 
-	describe('venue double-booking (decision #83)', () => {
+	describe('venue double-booking', () => {
 		const at = (hour: number, day = 1) => new Date(Date.UTC(2031, 0, day, hour));
 		const stored = (over: any) => ({
 			_id: 'other',
@@ -443,7 +443,7 @@ describe('EventService', () => {
 		});
 	});
 
-	describe('possibleVenueConflicts for admins (decision #84)', () => {
+	describe('possibleVenueConflicts for admins', () => {
 		const at = (hour: number) => new Date(Date.UTC(2031, 0, 1, hour));
 		const venue = (over: any) => ({ _id: 'v1', venueName: 'Olympic Hall', venueCity: 'Seoul', venueCoordinates: [], ...over });
 		const mine = (over: any = {}) =>
@@ -659,7 +659,7 @@ describe('EventService', () => {
 			expect(eventModel.findOne.mock.calls[0][0]).toEqual({ _id: 'e1', organizerId: 'org1' });
 		});
 
-		describe('seat layout lock (#117)', () => {
+		describe('seat layout lock', () => {
 			const OLD_VENUE = 'a'.repeat(24);
 			const NEW_VENUE = 'b'.repeat(24);
 			const edit = (status: EventStatus, patch: any, admin = false) => {
@@ -946,7 +946,7 @@ describe('EventService', () => {
 		});
 	});
 
-	describe('getEventsByAdmin with no events (DECISIONS #101)', () => {
+	describe('getEventsByAdmin with no events', () => {
 		it('returns an empty list instead of NO_DATA_FOUND, also for a page past the end', async () => {
 			eventModel.aggregate.mockReturnValue(exec([{ list: [], metaCounter: [] }]));
 			await expect(service.getEventsByAdmin({ page: 3, limit: 20, search: {} } as any)).resolves.toEqual({ list: [], metaCounter: [] });
@@ -1184,7 +1184,7 @@ describe('EventService', () => {
 				expect(eventSeatModel.find).not.toHaveBeenCalled();
 			});
 
-			it('answers "no seat map" with a coded 404, never a 500 (#114)', async () => {
+			it('answers "no seat map" with a coded 404, never a 500', async () => {
 				const noMap = async (): Promise<any> => service.getEventSeatMap('e1' as any).catch((err) => err);
 				eventModel.findOne.mockReturnValue(lean(null));
 				const hidden = await noMap();
@@ -1380,7 +1380,7 @@ describe('EventService', () => {
 			expect(eventModel.findOne.mock.calls[0][0]).toEqual({ _id: 'e1', eventStatus: EventStatus.APPROVED, endAt: { $gt: expect.any(Date) } });
 		});
 
-		describe('likeTargetEvent answer (#122)', () => {
+		describe('likeTargetEvent answer', () => {
 			const approved = () => draft({ eventStatus: EventStatus.APPROVED, endAt: future(8) });
 			const likeIt = async (modifier: number, updated: any) => {
 				eventModel.findOne.mockReturnValue(exec(approved()));

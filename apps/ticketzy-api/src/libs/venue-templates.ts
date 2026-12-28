@@ -1,5 +1,5 @@
 /**
- * The four venue templates (DECISIONS #130): one source of truth for the frontend layout editor (query `getVenueTemplates`)
+ * The four venue templates: one source of truth for the frontend layout editor (query `getVenueTemplates`)
  * and for the demo seed. Everything sits on the 1000 x 700 canvas of libs/focal-area.ts. A template is plain data; a venue
  * is created from a copy (`instantiateTemplate`), so editing a venue never changes a template.
  * Seat spacing on the canvas: COMPACT 13, NORMAL 16, WIDE 21 (the frontend's `PITCH` table), a section is
@@ -81,7 +81,7 @@ export const VENUE_TEMPLATES: VenueTemplate[] = [
 		venueType: VenueType.STADIUM,
 		layout: {
 			// position and size of the pitch are fixed by the server (libs/focal-area.ts), whatever a client sends; the stands keep
-			// 16 units between their plate and the pitch for the run-off, boards and dugouts (libs/stadium-surround.ts, #138)
+			// 16 units between their plate and the pitch for the run-off, boards and dugouts (libs/stadium-surround.ts)
 			focalArea: { ...FIXED_PITCH },
 			sections: [
 				section('LOWER_N', 'Lower North', SEATED, LOWER_TIER, 6, 30, 500, 152, 0, COMPACT, { tierKey: 'GOLD' }),

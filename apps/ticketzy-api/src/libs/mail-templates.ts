@@ -11,7 +11,7 @@ interface Copy {
 
 type Kind = EmailTokenPurpose;
 
-/** the four site languages; short on purpose: one sentence, one button, how long it works, what to do if it was not you (#135) */
+/** the four site languages; short on purpose: one sentence, one button, how long it works, what to do if it was not you */
 const COPY: Record<EventLocale, Record<Kind, Copy>> = {
 	[EventLocale.EN]: {
 		[EmailTokenPurpose.VERIFY_EMAIL]: {

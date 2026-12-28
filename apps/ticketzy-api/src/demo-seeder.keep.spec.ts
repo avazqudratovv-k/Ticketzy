@@ -35,7 +35,7 @@ const planEvent = (over: any = {}): any => ({
 	...over,
 });
 
-describe('DemoSeeder with DEMO_SEED_KEEP_LINKED (DECISIONS #132)', () => {
+describe('DemoSeeder with DEMO_SEED_KEEP_LINKED', () => {
 	it('does not create an event again when a kept event has the same organizer, venue and title, and does not track or touch it', async () => {
 		const s = seeder();
 		s.keptEvents = [{ _id: 'old', organizerId: 'org1', venueId: 'venue1', eventTitle: 'Dalbit Parade Live Vol. 1' }];
@@ -76,7 +76,7 @@ describe('DemoSeeder with DEMO_SEED_KEEP_LINKED (DECISIONS #132)', () => {
 	});
 });
 
-describe('DemoSeeder buys non-refundable tickets like the app does (DECISIONS #129)', () => {
+describe('DemoSeeder buys non-refundable tickets like the app does', () => {
 	const buyerOrder = async (policy: any) => {
 		const s = seeder();
 		s.seatService = { holdSeats: jest.fn() };

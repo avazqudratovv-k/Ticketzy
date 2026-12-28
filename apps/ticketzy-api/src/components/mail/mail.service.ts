@@ -18,7 +18,7 @@ export interface MailInput {
 }
 
 /**
- * Sends the one-time-link emails through Resend (DECISIONS #135). It never throws: a failed send is logged by error name
+ * Sends the one-time-link emails through Resend. It never throws: a failed send is logged by error name
  * and the caller carries on, so mail trouble cannot fail a sign-up or tell a stranger anything about an account.
  * Without RESEND_API_KEY outside production the link is logged instead (dev mode); in production no token or link is
  * ever logged.

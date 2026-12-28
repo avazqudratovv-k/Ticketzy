@@ -17,7 +17,7 @@ const STRONG_B = 'pL0oM9iN8bV7cX6zA5sD4fG3hJ2kQ1wE';
 const production = { NODE_ENV: 'production', MONGO_PROD: 'mongodb+srv://u:p@cluster.example.mongodb.net/db', SECRET_TOKEN: STRONG_A, QR_SECRET: STRONG_B, PAYMENT_MODE: 'simulated', CORS_ORIGINS: 'https://shop.vercel.app', RESEND_API_KEY: 're_test_key', MAIL_FROM: 'Ticketzy <noreply@shop.example>', SITE_URL: 'https://shop.vercel.app' };
 const validateApi = validateEnv(['SECRET_TOKEN', 'QR_SECRET'], { checkPayment: true, web: true });
 
-describe('production environment validation (DECISIONS #103)', () => {
+describe('production environment validation', () => {
 	it('accepts a complete production environment', () => {
 		expect(validateApi({ ...production })).toMatchObject({ PAYMENT_MODE: 'simulated' });
 	});

@@ -15,7 +15,7 @@ jest.mock('resend', () => ({
 const LINK = 'https://shop.example/reset-password?token=SECRET_TOKEN_VALUE';
 const input = (over: any = {}) => ({ to: 'real@example.com', lang: EventLocale.EN, purpose: EmailTokenPurpose.RESET_PASSWORD, link: LINK, memberStatus: MemberStatus.ACTIVE, ...over });
 
-describe('MailService (DECISIONS #135)', () => {
+describe('MailService', () => {
 	const env = { ...process.env };
 	let logged: string[];
 	let service: MailService;

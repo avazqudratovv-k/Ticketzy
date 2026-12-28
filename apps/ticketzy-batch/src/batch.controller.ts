@@ -59,7 +59,7 @@ export class BatchController {
     }
   }
 
-  // payouts that became due get their notice, hourly at minute 50 (DECISIONS #119)
+  // payouts that became due get their notice, hourly at minute 50
   @Cron('00 50 * * * *', { name: BATCH_DUE_PAYOUTS })
   public async batchNotifyDuePayouts() {
     try {

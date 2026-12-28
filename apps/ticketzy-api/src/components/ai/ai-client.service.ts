@@ -18,7 +18,7 @@ import { AI_PROVIDER_FACTORY, AiProviderFactory } from './providers/create-ai-pr
 
 export const AI_RETRY_DELAY_MS = 1000;
 /**
- * The longest a user waits for one AI operation, all attempts together (#114). Without it, one model call could take
+ * The longest a user waits for one AI operation, all attempts together. Without it, one model call could take
  * AI_TIMEOUT_MS + 1 s + AI_TIMEOUT_MS + AI_TIMEOUT_MS (retry, then fallback model), 46 s at the default, and the
  * assistant makes up to 5 such calls. An attempt gets the smaller of AI_TIMEOUT_MS and what is left of the budget.
  */
@@ -28,7 +28,7 @@ export const AI_MIN_ATTEMPT_MS = 3_000;
 
 /**
  * How long a model that answered 429 (free-tier quota is per model per day, it will not recover in minutes) is skipped
- * without a network call (#115). Kept in this process' memory, like the other limiters.
+ * without a network call. Kept in this process' memory, like the other limiters.
  */
 export const AI_QUOTA_COOLDOWN_MS = 30 * 60_000;
 
@@ -175,7 +175,7 @@ export class AiClientService implements OnModuleInit {
 	}
 
 	/**
-	 * One model call, through the chain of the main model and GEMINI_FALLBACK_MODELS in order (#115). The main model gets
+	 * One model call, through the chain of the main model and GEMINI_FALLBACK_MODELS in order. The main model gets
 	 * one retry (after 503/504/timeout, 1 second later); every fallback gets one try. A failure with 400/404/500/503/504/timeout
 	 * moves on to the next model; a 429 (quota, per model per day) moves on at once, with no retry, and the model is skipped
 	 * without a network call for AI_QUOTA_COOLDOWN_MS; 401/403 stops the chain (the same key fails everywhere). All attempts

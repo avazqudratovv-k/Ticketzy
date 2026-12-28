@@ -4,7 +4,7 @@ import EventSchema from './Event.model';
 import OrderSchema from './Order.model';
 import { instantiateTemplate } from '../venue-templates';
 
-/** Mongoose drops a field the schema does not know: these fields must survive a save (DECISIONS #127 to #129) */
+/** Mongoose drops a field the schema does not know: these fields must survive a save */
 describe('schemas keep the new fields', () => {
 	const Venue = model('SchemaSpecVenue', VenueSchema);
 	const Event = model('SchemaSpecEvent', EventSchema);

@@ -89,7 +89,7 @@ export class TicketService {
 		return await this.buildPreview(ticket);
 	}
 
-	/** Gate fallback when the camera fails: the ticket code printed under the QR code, for one event (#116). Same rules and same update as the QR path. */
+	/** Gate fallback when the camera fails: the ticket code printed under the QR code, for one event. Same rules and same update as the QR path. */
 	public async checkInTicketByCode(memberId: ObjectId, memberType: MemberType, eventId: ObjectId, ticketCode: string): Promise<CheckInResult> {
 		const ticket = await this.validateCodeScan(memberId, memberType, eventId, ticketCode);
 		return await this.markUsed(ticket);

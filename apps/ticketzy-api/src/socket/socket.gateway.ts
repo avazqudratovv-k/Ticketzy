@@ -138,7 +138,7 @@ export class SocketGateway implements OnGatewayConnection, OnGatewayDisconnect, 
 			return this.reject(client, err.message);
 		}
 
-		// the password was reset or changed after this socket authenticated: its session is over (#135)
+		// the password was reset or changed after this socket authenticated: its session is over
 		if (info.tokenVersion !== undefined && info.tokenVersion !== (member.tokenVersion ?? 0)) return this.reject(client, Message.NOT_AUTHENTICATED);
 
 		// the status is read fresh on every action, so a socket opened before a rejection loses its rooms at once

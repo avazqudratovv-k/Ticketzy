@@ -42,7 +42,7 @@ export class PayoutService {
 	}
 
 	/**
-	 * Account deletion (#123): the organizer's payouts that are not finished, NOT_YET_DUE and DUE (NOTHING_TO_PAY and PAID_OUT
+	 * Account deletion: the organizer's payouts that are not finished, NOT_YET_DUE and DUE (NOTHING_TO_PAY and PAID_OUT
 	 * do not count). Same pipeline and same status rule as the payout list, so the two always agree. Count is the full number,
 	 * titles are the first rows.
 	 */
