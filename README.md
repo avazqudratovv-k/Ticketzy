@@ -4,7 +4,9 @@ Backend for **[ticketzy.uz](https://ticketzy.uz)**, a ticketing platform for con
 
 Frontend: [Ticketzy-next](https://github.com/avazqudratovv-k/Ticketzy-next) (Next.js).
 
-<!-- Add 2-3 screenshots here: ![Event page](docs/screenshots/event.png) -->
+| Home | Event page |
+|---|---|
+| ![Ticketzy home page](docs/screenshots/home.jpg) | ![Ticketzy event page](docs/screenshots/event.jpg) |
 
 ## What it does
 
@@ -26,7 +28,7 @@ A NestJS monorepo with two apps:
 | `apps/ticketzy-batch` | Scheduled jobs (`@nestjs/schedule`), run as a separate process so they never compete with request traffic |
 
 - **Stack:** NestJS 10, TypeScript, GraphQL (Apollo Server 4), MongoDB with Mongoose, JWT, `ws`, Resend, Anthropic and Google Gen AI SDKs.
-- **Seat holds:** a hold lasts `SEAT_HOLD_SECONDS` (default 30, range 1 to 3600). Unpaid general-admission orders expire on the same timer.
+- **Seat holds:** a hold lasts `SEAT_HOLD_SECONDS` (default 120, range 1 to 3600). Unpaid general-admission orders expire on the same timer.
 - **Payments:** `PAYMENT_MODE=simulated` is the only mode implemented. No real payment provider is connected yet, and production requires the variable to be set explicitly.
 - **Deployment:** Docker Compose runs the API and batch apps behind a reverse proxy, bound to localhost only. See [RUN_IN_PRODUCTION.md](RUN_IN_PRODUCTION.md).
 
