@@ -79,7 +79,7 @@ The demo seed refuses to run against a database that holds data it did not creat
 
 Jest covers the services, the GraphQL and HTTP layer, the demo seeder (including refunds) and the batch jobs (ranking and payout notices). Run `npm test`.
 
-1,681 backend test cases in 89 spec files, run in CI. The API exposes 106 GraphQL operations (43 queries, 63 mutations).
+1,685 backend test cases in 89 spec files, run in CI. The API exposes 106 GraphQL operations (43 queries, 63 mutations).
 
 ## License
 

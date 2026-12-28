@@ -32,9 +32,16 @@ export const AI_MIN_ATTEMPT_MS = 3_000;
  */
 export const AI_QUOTA_COOLDOWN_MS = 30 * 60_000;
 
+/** A chat attempt gives up after this long while another model is left to try: a person is waiting for the answer. */
+export const AI_CHAT_SWITCH_AFTER_MS = 8_000;
+/** How long a model that timed out is tried last instead of first, so the next call does not wait for it again. */
+export const AI_SLOW_COOLDOWN_MS = 5 * 60_000;
+
 /** the vendor said 503/504 (overloaded, gateway timeout) or our own per-request timeout hit: worth one more try */
 const isRetryableError = (err: unknown): boolean =>
 	err instanceof AiProviderError && (err.kind === 'timeout' || Number(err.status) === 503 || Number(err.status) === 504);
+
+const isTimeout = (err: unknown): boolean => err instanceof AiProviderError && err.kind === 'timeout';
 
 /** the user is told "busy": a retryable error, or 429 (quota) */
 const isBusyError = (err: unknown): boolean => isRetryableError(err) || (err instanceof AiProviderError && Number(err.status) === 429);
@@ -67,6 +74,8 @@ export class AiClientService implements OnModuleInit {
 	private limiterSize = 0;
 	/** `provider:model` -> epoch ms until which the model is skipped because it answered 429 (Gemini only) */
 	private readonly quotaUntil = new Map<string, number>();
+	/** `provider:model` -> epoch ms until which the model goes to the end of the chain because it timed out */
+	private readonly slowUntil = new Map<string, number>();
 
 	private lastCapRefusalLog = 0;
 
@@ -171,12 +180,13 @@ export class AiClientService implements OnModuleInit {
 	}
 
 	public chat(request: AiChatRequest): Promise<AiChatResult> {
-		return this.run(request, (provider, attempt) => provider.chat(attempt));
+		return this.run(request, (provider, attempt) => provider.chat(attempt), AI_CHAT_SWITCH_AFTER_MS);
 	}
 
 	/**
 	 * One model call, through the chain of the main model and GEMINI_FALLBACK_MODELS in order. The main model gets
-	 * one retry (after 503/504/timeout, 1 second later); every fallback gets one try. A failure with 400/404/500/503/504/timeout
+	 * one retry (after 503/504/timeout, 1 second later); every fallback gets one try. While another model is left, a timeout
+	 * moves on without the retry, an attempt ends after `switchAfterMs`, and the slow model goes last for AI_SLOW_COOLDOWN_MS. A failure with 400/404/500/503/504/timeout
 	 * moves on to the next model; a 429 (quota, per model per day) moves on at once, with no retry, and the model is skipped
 	 * without a network call for AI_QUOTA_COOLDOWN_MS; 401/403 stops the chain (the same key fails everywhere). All attempts
 	 * together stay inside the deadline (`request.deadlineAt`, or AI_MAX_WAIT_MS from now): no retry or next model starts
@@ -184,13 +194,13 @@ export class AiClientService implements OnModuleInit {
 	 * AI_BUSY or AI_REQUEST_FAILED. Only the error type, status and model name are logged (never the key or the prompt);
 	 * every attempt logs model, duration and outcome.
 	 */
-	private async run<R extends AiTextRequest, T>(request: R, call: (provider: AiProvider, attempt: R) => Promise<T>): Promise<T> {
+	private async run<R extends AiTextRequest, T>(request: R, call: (provider: AiProvider, attempt: R) => Promise<T>, switchAfterMs = Infinity): Promise<T> {
 		const config = this.assertAvailable();
 		const deadline = request.deadlineAt ?? Date.now() + AI_MAX_WAIT_MS;
 		const timeLeft = () => deadline - Date.now();
 		// every attempt at the vendor, including the retry and each fallback model, is one model call against the daily cap
-		const metered = async (attemptConfig: AiConfig): Promise<T> => {
-			const timeoutMs = Math.min(attemptConfig.timeoutMs, timeLeft());
+		const metered = async (attemptConfig: AiConfig, hasNext: boolean): Promise<T> => {
+			const timeoutMs = Math.min(attemptConfig.timeoutMs, timeLeft(), hasNext ? switchAfterMs : Infinity);
 			if (timeoutMs < AI_MIN_ATTEMPT_MS) throw new AiProviderError('timeout', undefined, 'DeadlineExceeded');
 			await this.chargeModelCall();
 			const startedAt = Date.now();
@@ -204,7 +214,7 @@ export class AiClientService implements OnModuleInit {
 			}
 		};
 
-		const chain = [config.model, ...config.fallbackModels];
+		const chain = this.slowModelsLast(config.provider, [config.model, ...config.fallbackModels]);
 		const hasQuotaMarks = config.provider === 'gemini';
 		let failure: unknown;
 		let attempted = 0;
@@ -217,9 +227,12 @@ export class AiClientService implements OnModuleInit {
 			if (attempted > 0 && timeLeft() < AI_MIN_ATTEMPT_MS) break;
 			attempted++;
 			const attemptConfig = { ...config, model };
+			const hasNext = chain.slice(index + 1).some((next) => !hasQuotaMarks || !this.isOutOfQuota(config.provider, next));
 			try {
-				const result = index === 0 ? await this.runWithRetry(() => metered(attemptConfig), timeLeft) : await metered(attemptConfig);
-				if (index > 0) this.logger.warn(`AI fallback model answered: provider=${config.provider} model=${model}`);
+				const attempt = () => metered(attemptConfig, hasNext);
+				const result = model === config.model ? await this.runWithRetry(attempt, timeLeft, hasNext) : await attempt();
+				this.slowUntil.delete(`${config.provider}:${model}`);
+				if (model !== config.model) this.logger.warn(`AI fallback model answered: provider=${config.provider} model=${model}`);
 				return result;
 			} catch (err) {
 				if (err instanceof CodedException) throw err;
@@ -228,6 +241,7 @@ export class AiClientService implements OnModuleInit {
 					this.markOutOfQuota(config.provider, model);
 					continue;
 				}
+				if (isTimeout(err) && (err as AiProviderError).errorType !== 'DeadlineExceeded') this.slowUntil.set(`${config.provider}:${model}`, Date.now() + AI_SLOW_COOLDOWN_MS);
 				failure = err;
 				this.logFailure(config, model, err);
 				if (isKeyError(err)) {
@@ -250,6 +264,12 @@ export class AiClientService implements OnModuleInit {
 		throw new ServiceUnavailableException(Message.AI_REQUEST_FAILED);
 	}
 
+	/** the same models in the same order, but the ones that timed out lately come last */
+	private slowModelsLast(provider: string, models: string[]): string[] {
+		const isSlow = (model: string) => Date.now() < (this.slowUntil.get(`${provider}:${model}`) ?? 0);
+		return [...models.filter((model) => !isSlow(model)), ...models.filter(isSlow)];
+	}
+
 	/** true while the model is inside its quota cooldown; the first look after the cooldown clears the mark and logs it */
 	private isOutOfQuota(provider: string, model: string): boolean {
 		const key = `${provider}:${model}`;
@@ -266,12 +286,12 @@ export class AiClientService implements OnModuleInit {
 		this.logger.warn(`AI model out of quota (429), skipped for ${AI_QUOTA_COOLDOWN_MS / 60_000} minutes: provider=${provider} model=${model}`);
 	}
 
-	/** one retry, 1 second later, after a 503/504 or a timeout, when the deadline leaves room for a useful attempt */
-	private async runWithRetry<T>(call: () => Promise<T>, timeLeft: () => number): Promise<T> {
+	/** one retry, 1 second later, after a 503/504 or a timeout, when the deadline leaves room for a useful attempt. A timeout is not retried when another model can answer. */
+	private async runWithRetry<T>(call: () => Promise<T>, timeLeft: () => number, hasNext: boolean): Promise<T> {
 		try {
 			return await call();
 		} catch (err) {
-			if (!isRetryableError(err) || timeLeft() < AI_RETRY_DELAY_MS + AI_MIN_ATTEMPT_MS) throw err;
+			if (!isRetryableError(err) || (hasNext && isTimeout(err)) || timeLeft() < AI_RETRY_DELAY_MS + AI_MIN_ATTEMPT_MS) throw err;
 			await new Promise((resolve) => setTimeout(resolve, AI_RETRY_DELAY_MS));
 			return call();
 		}

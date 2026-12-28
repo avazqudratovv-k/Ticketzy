@@ -1,9 +1,9 @@
 import { HttpException, ServiceUnavailableException } from '@nestjs/common';
-import { AI_MAX_WAIT_MS, AI_MIN_ATTEMPT_MS, AI_QUOTA_COOLDOWN_MS, AI_RETRY_DELAY_MS, AiClientService } from './ai-client.service';
+import { AI_CHAT_SWITCH_AFTER_MS, AI_MAX_WAIT_MS, AI_MIN_ATTEMPT_MS, AI_QUOTA_COOLDOWN_MS, AI_RETRY_DELAY_MS, AI_SLOW_COOLDOWN_MS, AiClientService } from './ai-client.service';
 import { AiModerationService } from './ai-moderation.service';
 import { AiTranslationService } from './ai-translation.service';
 import { ASSISTANT_TOOLS, AiToolsService, MAX_SEARCH_RESULTS } from './ai-tools.service';
-import { AiAssistantService, MAX_TOOL_ROUNDS, buildAssistantSystemPrompt, sanitizeHistory } from './ai-assistant.service';
+import { AiAssistantService, ASSISTANT_MAX_WAIT_MS, MAX_TOOL_ROUNDS, buildAssistantSystemPrompt, sanitizeHistory } from './ai-assistant.service';
 import { Message } from '../../libs/enums/common.enum';
 import { EventCategory, EventLocale, EventStatus } from '../../libs/enums/event.enum';
 import { AuditAction } from '../../libs/enums/audit-log.enum';
@@ -835,10 +835,79 @@ describe('AI model chain and quota cooldown', () => {
 		expect((await result).message).toBe(Message.AI_BUSY);
 		expect(attempts).toEqual([
 			{ model: 'main', timeoutMs: 15000 },
-			{ model: 'main', timeoutMs: 15000 },
-			{ model: 'second', timeoutMs: 9000 },
+			{ model: 'second', timeoutMs: 15000 },
+			{ model: 'third', timeoutMs: 10000 },
 		]);
 		expect(Date.now() - startedAt).toBeLessThanOrEqual(AI_MAX_WAIT_MS);
+	});
+
+	describe('a slow main model in the assistant chat', () => {
+		const chat = { system: 's', messages: [], maxTokens: 10, tools: [] };
+		/** the models in `slow` never answer; the others answer at once */
+		const slowChat = (slow: string[]) => {
+			const seen: { model: string; timeoutMs: number }[] = [];
+			const client = new AiClientService(
+				(config) =>
+					({
+						name: 'gemini',
+						chat: jest.fn().mockImplementation(async (request: any) => {
+							seen.push({ model: config.model, timeoutMs: request.timeoutMs });
+							if (!slow.includes(config.model)) return chatReply('from ' + config.model);
+							await new Promise((resolve) => setTimeout(resolve, request.timeoutMs));
+							throw new AiProviderError('timeout', undefined, 'TimeoutError');
+						}),
+					}) as any,
+			);
+			jest.spyOn((client as any).logger, 'warn').mockImplementation(() => undefined);
+			return { client, seen };
+		};
+
+		it('switches after 8 seconds, and the next call starts with the model that answered', async () => {
+			jest.useFakeTimers();
+			const { client, seen } = slowChat(['main']);
+			const first = client.chat(chat);
+			await jest.advanceTimersByTimeAsync(AI_CHAT_SWITCH_AFTER_MS);
+			expect((await first).text).toBe('from second');
+
+			const startedAt = Date.now();
+			expect((await client.chat(chat)).text).toBe('from second');
+			expect(Date.now()).toBe(startedAt);
+			expect(seen.map((attempt) => attempt.model)).toEqual(['main', 'second', 'second']);
+		});
+
+		it('goes back to the main model after the cooldown', async () => {
+			jest.useFakeTimers();
+			const slow = ['main'];
+			const { client, seen } = slowChat(slow);
+			const first = client.chat(chat);
+			await jest.advanceTimersByTimeAsync(AI_CHAT_SWITCH_AFTER_MS);
+			await first;
+			slow.length = 0;
+			await jest.advanceTimersByTimeAsync(AI_SLOW_COOLDOWN_MS);
+			expect((await client.chat(chat)).text).toBe('from main');
+			expect(seen).toHaveLength(3);
+		});
+
+		it('gives the last model the full timeout, and still tries slow models when all are slow', async () => {
+			jest.useFakeTimers();
+			const { client, seen } = slowChat(['main', 'second', 'third']);
+			const failed = client.chat(chat).catch((err) => err);
+			await jest.advanceTimersByTimeAsync(AI_MAX_WAIT_MS);
+			expect((await failed).message).toBe(Message.AI_BUSY);
+			expect(seen).toEqual([
+				{ model: 'main', timeoutMs: 8000 },
+				{ model: 'second', timeoutMs: 8000 },
+				{ model: 'third', timeoutMs: 15000 },
+			]);
+			const again = client.chat(chat).catch((err) => err);
+			await jest.advanceTimersByTimeAsync(AI_MAX_WAIT_MS);
+			await again;
+			expect(seen).toHaveLength(6);
+		});
+
+		it('leaves the browser time to show the error (it gives up after 40 seconds)', () => {
+			expect(ASSISTANT_MAX_WAIT_MS).toBeLessThan(40_000);
+		});
 	});
 
 	it('does not start the next model when a 429 leaves less than 3 seconds of the caller\'s deadline', async () => {
@@ -891,7 +960,7 @@ describe('AI total wait and attempt log', () => {
 			}),
 		} as any));
 
-	it('keeps the worst case (timeout, retry, fallback) at 40 seconds instead of 46', async () => {
+	it('does not wait for a slow model twice when a fallback can answer', async () => {
 		jest.useFakeTimers();
 		try {
 			const seen: { model: string; timeoutMs?: number }[] = [];
@@ -902,8 +971,7 @@ describe('AI total wait and attempt log', () => {
 			expect((await result).message).toBe(Message.AI_BUSY);
 			expect(seen).toEqual([
 				{ model: 'main-model', timeoutMs: 15000 },
-				{ model: 'main-model', timeoutMs: 15000 },
-				{ model: 'backup-model', timeoutMs: 9000 }, // 40 s - 15 s - 1 s - 15 s
+				{ model: 'backup-model', timeoutMs: 15000 },
 			]);
 			expect(Date.now() - startedAt).toBeLessThanOrEqual(AI_MAX_WAIT_MS);
 		} finally {
@@ -962,8 +1030,7 @@ describe('AI total wait and attempt log', () => {
 			await result;
 			expect(lines).toEqual([
 				'AI attempt: provider=gemini model=main-model ms=15000 outcome=timeout',
-				'AI attempt: provider=gemini model=main-model ms=15000 outcome=timeout',
-				'AI attempt: provider=gemini model=backup-model ms=9000 outcome=timeout',
+				'AI attempt: provider=gemini model=backup-model ms=15000 outcome=timeout',
 			]);
 		} finally {
 			jest.useRealTimers();
@@ -1022,10 +1089,10 @@ describe('the assistant answers "what is the most expensive ticket I have"', () 
 		expect(sentTools.tickets.map((row: any) => row.status)).toEqual(['VALID', 'USED', 'REFUNDED', 'VALID']); // newest first, CANCELLED left out
 		expect(sentTools.tickets.every((row: any) => row.currency === 'KRW' && typeof row.price === 'number')).toBe(true);
 		expect(JSON.stringify(sentTools)).not.toContain('SECRET');
-		// both chat calls share one deadline of AI_MAX_WAIT_MS
+		// both chat calls share one deadline of ASSISTANT_MAX_WAIT_MS
 		const [first, second] = provider.chat.mock.calls.map((call) => call[0].deadlineAt);
 		expect(first).toBe(second);
-		expect(first - Date.now()).toBeLessThanOrEqual(AI_MAX_WAIT_MS);
+		expect(first - Date.now()).toBeLessThanOrEqual(ASSISTANT_MAX_WAIT_MS);
 	});
 
 	it('says there is none when the user has no valid ticket', async () => {

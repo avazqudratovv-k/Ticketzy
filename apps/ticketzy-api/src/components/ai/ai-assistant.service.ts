@@ -6,10 +6,12 @@ import { Member } from '../../libs/dto/member/member';
 import { Message } from '../../libs/enums/common.enum';
 import { EventLocale } from '../../libs/enums/event.enum';
 import { clip } from '../../libs/ai';
-import { AI_MAX_WAIT_MS, AiClientService } from './ai-client.service';
+import { AiClientService } from './ai-client.service';
 import { ASSISTANT_TOOLS, AiToolsService } from './ai-tools.service';
 import { AiChatResult, AiMessage, AiToolResult } from './providers/ai-provider';
 
+/** the browser gives up after 40 seconds, so the answer or a clear error has to arrive before that */
+export const ASSISTANT_MAX_WAIT_MS = 35_000;
 export const MAX_TOOL_ROUNDS = 4;
 export const MAX_TOOL_CALLS_PER_ROUND = 4;
 export const ASSISTANT_MAX_TOKENS = 700;
@@ -65,7 +67,7 @@ export class AiAssistantService {
 		const system = buildAssistantSystemPrompt(input.locale ?? EventLocale.EN);
 		const events = new Map<string, Event>();
 		// one budget for every model call of this question: a tool round trip cannot add up to minutes
-		const deadlineAt = Date.now() + AI_MAX_WAIT_MS;
+		const deadlineAt = Date.now() + ASSISTANT_MAX_WAIT_MS;
 
 		let toolRounds = 0;
 		let response: AiChatResult;
