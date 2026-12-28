@@ -4,9 +4,9 @@ Backend for **[ticketzy.uz](https://ticketzy.uz)**, a ticketing platform for con
 
 Frontend: [Ticketzy-next](https://github.com/avazqudratovv-k/Ticketzy-next) (Next.js).
 
-| Home | Event page |
+| Home | Seat map |
 |---|---|
-| ![Ticketzy home page](docs/screenshots/home.jpg) | ![Ticketzy event page](docs/screenshots/event.jpg) |
+| ![Ticketzy home page](docs/screenshots/home.jpg) | ![Seat map with two selected seats](docs/screenshots/seat-map.jpg) |
 
 ## What it does
 
