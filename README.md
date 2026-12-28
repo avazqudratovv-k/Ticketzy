@@ -1,5 +1,7 @@
 # Ticketzy API
 
+[![Tests](https://github.com/avazqudratovv-k/Ticketzy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/avazqudratovv-k/Ticketzy/actions/workflows/ci.yml)
+
 Backend for **[ticketzy.uz](https://ticketzy.uz)**, a ticketing platform for concerts, football and comedy events. Organizers publish events with reserved seats or general admission. Buyers hold seats, pay and receive signed QR tickets. Admins approve organizers, refund orders and mark payouts.
 
 Frontend: [Ticketzy-next](https://github.com/avazqudratovv-k/Ticketzy-next) (Next.js).
@@ -12,6 +14,7 @@ Frontend: [Ticketzy-next](https://github.com/avazqudratovv-k/Ticketzy-next) (Nex
 
 - **Ticketing flow:** reserved-seat and general-admission events, time-limited seat holds, orders, refunds, organizer payouts.
 - **Signed QR tickets:** each ticket carries an HMAC-signed token, so a door scan can be verified without trusting the client.
+- **Try as guest:** visitors get a temporary buyer account, so nobody has to sign up to see the full flow.
 - **Roles:** buyers, organizers (with an admin approval step) and admins.
 - **Auth and accounts:** JWT sessions, bcrypt password hashing, email verification and password reset by email (Resend).
 - **Realtime:** WebSocket updates (`ws`) alongside the GraphQL API.
@@ -31,6 +34,8 @@ A NestJS monorepo with two apps:
 - **Seat holds:** a hold lasts `SEAT_HOLD_SECONDS` (default 120, range 1 to 3600). Unpaid general-admission orders expire on the same timer.
 - **Payments:** `PAYMENT_MODE=simulated` is the only mode implemented. No real payment provider is connected yet, and production requires the variable to be set explicitly.
 - **Deployment:** Docker Compose runs the API and batch apps behind a reverse proxy, bound to localhost only. See [RUN_IN_PRODUCTION.md](RUN_IN_PRODUCTION.md).
+
+Key choices and their reasons: [docs/decisions.md](docs/decisions.md).
 
 ## Getting started
 
@@ -74,7 +79,7 @@ The demo seed refuses to run against a database that holds data it did not creat
 
 Jest covers the services, the GraphQL and HTTP layer, the demo seeder (including refunds) and the batch jobs (ranking and payout notices). Run `npm test`.
 
-1,675 backend test cases in 88 spec files, run in CI. The API exposes 105 GraphQL operations (43 queries, 62 mutations).
+1,681 backend test cases in 89 spec files, run in CI. The API exposes 106 GraphQL operations (43 queries, 63 mutations).
 
 ## License
 
