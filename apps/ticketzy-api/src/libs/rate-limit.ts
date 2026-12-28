@@ -14,6 +14,9 @@ export const MAIL_PER_EMAIL_PER_HOUR = 3;
 export const MAIL_PER_IP_PER_HOUR = 10;
 export const EMAIL_TOKEN_PER_IP_PER_15_MIN = 20;
 
+/** guest accounts made from one IP: a fixed number, an office can share an address */
+export const GUEST_PER_IP_PER_HOUR = 10;
+
 export const RATE_LIMITED_CODE = 'RATE_LIMITED';
 
 export type RateLimitName =
@@ -21,6 +24,7 @@ export type RateLimitName =
 	| 'login'
 	| 'loginEmail'
 	| 'signup'
+	| 'guest'
 	| 'password'
 	| 'checkInCode'
 	| 'accountDelete'
@@ -51,6 +55,7 @@ export class RateLimits {
 			// a stolen password list spread over many IPs still hits one account: twice the per-IP number, so a victim is not locked out by a handful of requests
 			loginEmail: new RateLimiter(config.loginPer15Min * 2, QUARTER_HOUR),
 			signup: new RateLimiter(config.signupPerHour, HOUR),
+			guest: new RateLimiter(GUEST_PER_IP_PER_HOUR, HOUR),
 			password: new RateLimiter(config.passwordPer15Min, QUARTER_HOUR),
 			// ticket code check-ins and previews per organizer: a fixed number, a guessing guard rather than a tuning knob
 			checkInCode: new RateLimiter(CHECK_IN_CODE_PER_MINUTE, MINUTE),
@@ -119,6 +124,9 @@ export const enforceLoginLimit = (req: any, memberEmail: unknown, limits: RateLi
 };
 
 export const enforceSignupLimit = (req: any, limits: RateLimits = getRateLimits()): void => limits.enforce('signup', getClientIp(req));
+
+/** "Try as guest": per IP; the guest service also has a daily number for the whole site */
+export const enforceGuestLimit = (req: any, limits: RateLimits = getRateLimits()): void => limits.enforce('guest', getClientIp(req));
 
 /** password change (`updateMember`) and admin reset (`updateMemberByAdmin`): per acting member and per IP */
 export const enforcePasswordLimit = (req: any, actorId: unknown, limits: RateLimits = getRateLimits()): void => {

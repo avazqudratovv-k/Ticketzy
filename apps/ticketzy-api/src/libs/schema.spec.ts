@@ -26,9 +26,9 @@ describe('GraphQL schema (built without a database)', () => {
 		schema = await moduleRef.get(GraphQLSchemaFactory).create(loadResolvers());
 	});
 
-	it('builds, and has the 105 operations (43 queries, 62 mutations): none was renamed or dropped (101 before the follow feature went; two account deletion operations; getVenueTemplates; five email operations)', () => {
+	it('builds, and has the 106 operations (43 queries, 63 mutations): none was renamed or dropped (101 before the follow feature went; two account deletion operations; getVenueTemplates; five email operations; loginAsGuest)', () => {
 		expect(Object.keys(schema.getQueryType()!.getFields())).toHaveLength(43);
-		expect(Object.keys(schema.getMutationType()!.getFields())).toHaveLength(62);
+		expect(Object.keys(schema.getMutationType()!.getFields())).toHaveLength(63);
 		for (const name of ['getEvents', 'getMember', 'getAllMembersByAdmin', 'updateMemberByAdmin', 'payOrder', 'imageUploader']) {
 			const fields = { ...schema.getQueryType()!.getFields(), ...schema.getMutationType()!.getFields() };
 			expect(fields[name]).toBeDefined();

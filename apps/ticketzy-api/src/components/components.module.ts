@@ -22,6 +22,7 @@ import { AiModule } from './ai/ai.module';
 import { PayoutModule } from './payout/payout.module';
 import { AccountModule } from './account/account.module';
 import { EmailAuthModule } from './email-auth/email-auth.module';
+import { GuestModule } from './guest/guest.module';
 
 @Module({
 	imports: [
@@ -48,6 +49,7 @@ import { EmailAuthModule } from './email-auth/email-auth.module';
 		PayoutModule,
 		AccountModule,
 		EmailAuthModule,
+		GuestModule,
 	],
 })
 export class ComponentsModule {}
