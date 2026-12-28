@@ -4,6 +4,15 @@
 
 Backend for **[ticketzy.uz](https://ticketzy.uz)**, a ticketing platform for concerts, football and comedy events. Organizers publish events with reserved seats or general admission. Buyers hold seats, pay and receive signed QR tickets. Admins approve organizers, refund orders and mark payouts.
 
+**This is a portfolio project.** Payments are simulated and no real tickets are sold.
+
+> **한국어 요약**  
+> 콘서트, 축구, 코미디 티켓 예매 플랫폼 Ticketzy의 백엔드 저장소입니다. (프런트엔드 저장소: Ticketzy-next)  
+> 시간제한 좌석 선점, 주문, 환불, 주최자 정산으로 이어지는 예매 흐름과 HMAC으로 서명한 QR 티켓, 구매자·주최자·관리자 권한을 구현했습니다. 현재 결제는 모의 결제만 지원합니다.  
+> GraphQL API와 WebSocket 실시간 업데이트를 제공하고, 예약 작업은 별도 프로세스인 배치 앱에서 실행합니다. 백엔드 테스트 1,685개를 CI에서 실행합니다.  
+> 기술 스택: NestJS 10, TypeScript, GraphQL(Apollo Server 4), MongoDB(Mongoose), WebSocket(ws), JWT, Docker Compose  
+> 배포 주소: https://ticketzy.uz
+
 Frontend: [Ticketzy-next](https://github.com/avazqudratovv-k/Ticketzy-next) (Next.js).
 
 | Home | Seat map |

@@ -634,14 +634,14 @@ export const getFixtureVenue = (fixture: DemoFixture): VenueKey => {
 /** the disclaimer every football description carries, in every language */
 export const FIXTURE_DISCLAIMER: Localized = t(
 	'Demo listing, not an official fixture.',
-	'데모용 목록이며 공식 경기가 아닙니다.',
+	'데모용 이벤트이며 실제 경기가 아닙니다.',
 	'Демонстрационная афиша, не официальный матч.',
 	"Demo e'lon, rasmiy o'yin emas.",
 );
 
 const KIND_TITLE: Record<FixtureKind, Localized> = {
 	league: t('', '', '', ''),
-	cup: t('Cup Semi-Final: ', '컵 준결승: ', 'Полуфинал кубка: ', 'Kubok yarim finali: '),
+	cup: t('Cup Semi-Final: ', '컵대회 준결승: ', 'Полуфинал кубка: ', 'Kubok yarim finali: '),
 	charity: t('Charity Match: ', '자선 경기: ', 'Благотворительный матч: ', "Xayriya o'yini: "),
 };
 
@@ -663,7 +663,7 @@ const fixtureBase = (id: string, home: ClubKey, away: ClubKey, kind: FixtureKind
 	const venue = h.stadium;
 	const desc = t(
 		`${FIXTURE_DISCLAIMER.en} ${h.name.en} host ${a.name.en} at ${venue.en}. ${extra[kind].en}`,
-		`${FIXTURE_DISCLAIMER.ko} ${h.name.ko} 대 ${a.name.ko}, 장소: ${venue.ko}. ${extra[kind].ko}`,
+		`${FIXTURE_DISCLAIMER.ko} ${venue.ko}에서 열리는 ${h.name.ko} 대 ${a.name.ko} 경기입니다. ${extra[kind].ko}`,
 		`${FIXTURE_DISCLAIMER.ru} ${h.name.ru} принимает ${a.name.ru}, ${venue.ru}. ${extra[kind].ru}`,
 		`${FIXTURE_DISCLAIMER.uz} ${h.name.uz} mezbon, mehmon: ${a.name.uz}, ${venue.uz}. ${extra[kind].uz}`,
 	);
@@ -737,7 +737,7 @@ export const DEMO_BASES: DemoBase[] = [
 	base('electronic', CONCERT,
 		t('Neon Hangang: Electronic Night', '네온 한강: 일렉트로닉 나이트', 'Neon Hangang: электронная ночь', 'Neon Hangang: elektron kecha'),
 		t('Four DJs, one dance floor and visuals that follow the beat until the early morning.',
-			'네 명의 DJ와 하나의 댄스 플로어, 새벽까지 비트를 따라가는 영상 연출을 만나보세요.',
+			'DJ 네 명이 꾸미는 일렉트로닉 파티입니다. 비트에 맞춰 움직이는 영상 연출도 함께 즐겨 보세요.',
 			'Четыре диджея, один танцпол и визуальные эффекты в такт музыке до самого утра.',
 			"To'rtta DJ, bitta raqs maydoni va ertalabgacha ritmga mos vizual effektlar.")),
 	base('gugak', CONCERT,
@@ -777,9 +777,9 @@ export const DEMO_BASES: DemoBase[] = [
 			'Две команды импровизаторов, подсказки из зала и никакого сценария.',
 			"Ikki improv jamoasi, tomoshabinlar takliflari va umuman ssenariysiz.")),
 	base('bilingual', COMEDY,
-		t('Bilingual Stand-Up: Korean & English', '바이링궐 스탠드업: 한국어 & 영어', 'Двуязычный стендап: корейский и английский', "Ikki tilli stend-ap: koreys va ingliz"),
+		t('Bilingual Stand-Up: Korean & English', '한국어·영어 스탠드업 코미디', 'Двуязычный стендап: корейский и английский', "Ikki tilli stend-ap: koreys va ingliz"),
 		t('Stand-up in two languages, so visitors and locals laugh at the same jokes.',
-			'두 가지 언어로 진행되어 방문객과 현지인이 같은 농담에 함께 웃을 수 있는 스탠드업입니다.',
+			'한국어와 영어로 함께 진행해 외국인과 한국인 관객이 같은 농담에 웃을 수 있는 스탠드업 공연입니다.',
 			'Стендап на двух языках: гости и местные смеются над одними и теми же шутками.',
 			"Ikki tilda stend-ap: mehmonlar va mahalliy aholi bir xil hazillarga kuladi.")),
 	base('webtoon', OTHER,
@@ -803,7 +803,7 @@ export const DEMO_BASES: DemoBase[] = [
 	base('founders', OTHER,
 		t('Founders Night: Startup Talks', '파운더스 나이트: 스타트업 토크', 'Вечер основателей: стартап-доклады', "Asoschilar kechasi: startap suhbatlari"),
 		t('Five founders tell what worked, what failed and what they would do differently.',
-			'다섯 명의 창업가가 성공과 실패, 그리고 다시 한다면 달리 할 일을 이야기합니다.',
+			'창업가 다섯 명이 성공과 실패, 그리고 다시 창업한다면 다르게 하고 싶은 점을 이야기합니다.',
 			'Пять основателей рассказывают, что сработало, что нет и что они сделали бы иначе.',
 			"Beshta asoschi nima ish bergani, nima bermagani va nimani boshqacha qilishini aytib beradi.")),
 	base('indiegame', OTHER,
@@ -826,14 +826,14 @@ export const DEMO_COMMENTS: Localized[] = [
 	t('Is the venue easy to reach by subway?', '지하철로 가기 편한 곳인가요?', 'Удобно ли добираться до зала на метро?', "Zalga metro bilan borish qulaymi?"),
 	t('Is there a student discount?', '학생 할인이 있나요?', 'Есть ли скидка для студентов?', 'Talabalar uchun chegirma bormi?'),
 	t('Bringing my parents, are the seats comfortable?', '부모님과 함께 가요. 좌석은 편한가요?', 'Иду с родителями, удобные ли там места?', "Ota-onam bilan boraman, o'rindiqlar qulaymi?"),
-	t('The first show was a blast, booking again.', '지난 공연이 정말 즐거웠어서 또 예매했어요.', 'Прошлое шоу было потрясающим, беру снова.', "Oldingi shou ajoyib edi, yana band qildim."),
+	t('The first show was a blast, booking again.', '지난 공연이 정말 즐거워서 또 예매했어요.', 'Прошлое шоу было потрясающим, беру снова.', "Oldingi shou ajoyib edi, yana band qildim."),
 	t('Please add more dates!', '공연 일정을 더 추가해 주세요!', 'Добавьте, пожалуйста, больше дат!', "Iltimos, ko'proq sanalar qo'shing!"),
 	t('Will there be an English translation?', '영어 통역이 제공되나요?', 'Будет ли перевод на английский?', "Inglizcha tarjima bo'ladimi?"),
 	t('Does the ticket include a drink?', '티켓에 음료가 포함되어 있나요?', 'В билет входит напиток?', 'Chiptaga ichimlik kiradimi?'),
 ];
 export const DEMO_REPLIES: Localized = t(
 	'Thank you for asking! Seats in one row are sold side by side, and doors open one hour before the start.',
-	'문의 감사합니다! 같은 열 좌석은 나란히 판매되며, 입장은 시작 1시간 전부터입니다.',
+	'문의해 주셔서 감사합니다! 같은 열의 좌석은 나란히 앉으실 수 있으며, 입장은 시작 1시간 전부터 가능합니다.',
 	'Спасибо за вопрос! Места в одном ряду продаются рядом, двери открываются за час до начала.',
 	"Savol uchun rahmat! Bir qatordagi o'rindiqlar yonma-yon sotiladi, eshiklar boshlanishidan bir soat oldin ochiladi.",
 );

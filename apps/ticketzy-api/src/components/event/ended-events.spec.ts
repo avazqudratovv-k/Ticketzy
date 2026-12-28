@@ -251,6 +251,10 @@ describe('ended events on the public side', () => {
 });
 
 describe('ended events: likes, views, organizer counts, AI search', () => {
+	// the filter holds the current time, so both sides of a comparison need the same clock
+	beforeAll(() => void jest.useFakeTimers({ now: Date.now(), doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] }));
+	afterAll(() => void jest.useRealTimers());
+
 	it('getFavorites drops ended events in the pipeline, before paging', async () => {
 		const likeModel: any = { aggregate: jest.fn().mockReturnValue(exec([{ list: [], metaCounter: [] }])) };
 		await new LikeService(likeModel).getFavoriteEvents('m1' as any, { page: 1, limit: 5 } as any);
